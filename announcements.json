@@ -24,18 +24,5 @@
       "title": "Your games on every device",
       "body": "Sign in on the hub to get your progress back on your phone, your computer, or after clearing your browser."
     }
-  },
-  {
-    "id": "2026-10-26-nouveau-jeu",
-    "date": "2026-10-26",
-    "url": "/",
-    "fr": {
-      "title": "Nouveau jeu disponible !",
-      "body": "Lanterval, RPG à scénario au tour par tour !"
-    },
-    "en": {
-      "title": "New game available!",
-      "body": "Lanterval, a turn-based scenario RPG!"
-    }
   }
 ]
