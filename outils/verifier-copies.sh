@@ -3,6 +3,7 @@
 #   bash outils/verifier-copies.sh
 # Lancé tout seul par GitHub chaque lundi et à chaque changement de ces fichiers dans le hub
 # (.github/workflows/copies-communes.yml). En cas d'écart, GitHub envoie un e-mail.
+# Les dépôts privés ne sont pas lisibles ici : ne pas les mettre dans la liste.
 # Pour un nouveau jeu : ajouter une ligne « Dépôt dossier/ » (dossier où sont les deux fichiers).
 set -u
 cd "$(dirname "$0")/.."
@@ -13,12 +14,9 @@ legion-eternelle
 Baffus-Maximus
 Paper-Sniper src/
 La-Derniere-Forge
-Pas-ce-soir
 Last-Loop js/
 Le-Necromancien-de-la-Crypte js/
 Le-Cartographe src/
-Pico-Clinic commun/
-Souquez
 "
 ecarts=0
 while read -r depot dossier; do

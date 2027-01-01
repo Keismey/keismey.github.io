@@ -4,6 +4,7 @@
   Jeu sorti : copier un bloc. Image de fond en hauteur dans visuels/, captures en 9:16.
   - play   : adresse Google Play
   - video  : bande-annonce sur YouTube, par langue (ce qui suit « v= » dans l'adresse). Chargée seulement au clic
+  - soon   : true pour un jeu bientôt sorti : le bouton annonce « Bientôt disponible sur Google Play »
   - labo   : jeu encore au labo et bientôt sorti (id de games.js) : image, couleurs et icône viennent de games.js
   - police : police du titre (celle du jeu) ; taille, k : taille sur téléphone et sur ordinateur
   - f, fw  : cadrage sur téléphone et sur ordinateur ; fx : particules
@@ -81,18 +82,24 @@ window.SORTIS = [
     }
   },
   {
-    labo: 'pas-ce-soir', taille: '42px', fiche: '#2f1b1c', captures: ['t-1', 't-2', 't-3', 't-4', 't-5'],
+    // à la sortie : enlever « soon » et ajouter play: 'https://play.google.com/store/apps/details?id=…' (et prix, état)
+    id: 'pas-ce-soir', soon: true, nom: 'Pas ce soir', fond: '#170d12', fiche: '#2f1b1c', accent: '#ffb04d', fx: 'snow',
+    taille: '42px', k: .86, f: '50% 70%', fw: '50% 76%',
+    images: [{ src: 'taverne' }], affiche: 'taverne', icone: 'i-pas-ce-soir',
+    captures: ['t-1', 't-2', 't-3', 't-4', 't-5'],
     fr: {
-      prix: 'Bientôt sur Google Play. Déjà jouable au labo.',
+      genre: 'Gestion & décisions de taverne', phrase: 'Choisis qui entre, sers la salle, puis rachète la taverne.',
+      prix: 'En cours de déploiement pour Android.',
       histoire: 'Le Sanglier Borgne est plein, il neige et la file s’allonge. Gustave t’a embauché pour une seule chose : décider qui entre.',
       points: [['À la porte', 'Chaque soir, de nouvelles règles.'], ['En salle', 'Sers les bonnes boissons et compose des équipes.']],
-      bref: [['État', 'En préparation pour Android'], ['Au labo', 'Gratuit et sans pub']]
+      bref: [['État', 'Bientôt sur Google Play'], ['Langues', '5, dont le français'], ['Âge', '13 ans et plus']]
     },
     en: {
-      prix: 'Coming soon to Google Play. Already playable in the lab.',
+      nom: 'Not in My Tavern', genre: 'Tavern management & choices', phrase: 'Choose who gets in, serve the room, then buy the tavern.',
+      prix: 'Being rolled out for Android.',
       histoire: 'The One-Eyed Boar is packed, it is snowing and the queue keeps growing. Gustave hired you for one thing: deciding who gets in.',
       points: [['At the door', 'New rules every night.'], ['In the room', 'Serve the right drinks and put teams together.']],
-      bref: [['Status', 'Being prepared for Android'], ['In the lab', 'Free and ad-free']]
+      bref: [['Status', 'Coming soon to Google Play'], ['Languages', '5, including English'], ['Age', '13 and up']]
     }
   }
 ];

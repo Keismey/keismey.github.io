@@ -97,6 +97,8 @@ a:focus-visible{outline:3px solid var(--parch);outline-offset:3px;border-radius:
     location.replace('/' + exact.dir + '/' + rest + location.search + location.hash);
     return;
   }
+  // jeu passé du labo à Google Play : son ancienne adresse mène à son écran
+  if (norm(seg) === 'pascesoir') { location.replace('/' + (en ? '?lang=en' : '') + '#pas-ce-soir'); return; }
   var g = exact || near;
   if (!g) return;
   document.getElementById('guess').hidden = false;
