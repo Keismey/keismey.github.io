@@ -66,6 +66,7 @@ img{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:15px;background:var(--a);color:#12141a;font-weight:700;white-space:nowrap;transition:transform .12s}
 .btn:active,.rnd:active,.dock button:active{transform:scale(.95)}
 .btn.o{background:#ffffff1c;color:var(--ink)}
+.wait~.btn{flex:none}.btn.wait{text-wrap:balance;background:#0000;color:var(--ink);box-shadow:inset 0 0 0 2px var(--a);white-space:normal;text-align:left;line-height:1.2;cursor:default}.btn.wait:active{transform:none}.btn.wait svg{flex:none;color:var(--a)}.ft .wait{flex:1}@media(max-width:389px){.btn.wait{font-size:14px;gap:8px}}
 .btn svg{width:19px;height:19px}
 .sq{min-width:50px;padding:0 13px}
 .sq[aria-pressed=true]{background:var(--ink);color:#12141a}

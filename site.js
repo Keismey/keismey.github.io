@@ -25,7 +25,7 @@
       nav: 'Navigation principale', nJeux: 'Jeux', nLabo: 'Labo', nStudio: 'Studio', nInfos: 'Infos',
       vJeux: 'Jeux sortis', vLabo: 'Le labo', vStudio: 'Le studio', vInfos: 'Infos légales', rail: 'Jeux, à faire défiler de côté',
       h1Jeux: 'Les jeux de Keismey Studio', h1Labo: 'Le labo : les jeux en test', h1Infos: 'Infos légales',
-      out: 'Sortis', soon: 'Bientôt', prev: 'Jeu précédent', next: 'Jeu suivant', more: 'Découvrir', details: n => 'En savoir plus sur ' + n, tryLab: 'Essayer au labo',
+      out: 'Sortis', soon: 'Bientôt', prev: 'Jeu précédent', next: 'Jeu suivant', more: 'Découvrir', details: n => 'En savoir plus sur ' + n, tryLab: 'Essayer au labo', soonPlay: 'Bientôt disponible sur Google Play',
       tabs: ['Histoire', 'Vidéo', 'Captures', 'En bref'], trailer: n => 'Voir la bande-annonce de ' + n, onYT: 'Ouvrir dans YouTube', shot: (i, n, g) => 'Capture ' + i + ' sur ' + n + ' de ' + g,
       stdTitle: n => n + ' jeux, une seule personne aux manettes', numbers: ['Dix', 'Onze', 'Douze', 'Treize', 'Quatorze', 'Quinze', 'Seize', 'Dix-sept', 'Dix-huit', 'Dix-neuf', 'Vingt'],
       stdText: "J'imagine et je teste chaque jeu moi-même, et je les réalise avec l'aide de l'IA.", stdMore: ' Tous commencent au labo. Ceux que tu préfères partent sur Google Play.',
@@ -85,7 +85,7 @@
       nav: 'Main navigation', nJeux: 'Games', nLabo: 'Lab', nStudio: 'Studio', nInfos: 'Info',
       vJeux: 'Released games', vLabo: 'The lab', vStudio: 'The studio', vInfos: 'Legal info', rail: 'Games, scroll sideways',
       h1Jeux: 'Games by Keismey Studio', h1Labo: 'The lab: games in testing', h1Infos: 'Legal info',
-      out: 'Out now', soon: 'Coming soon', prev: 'Previous game', next: 'Next game', more: 'Discover', details: n => 'More about ' + n, tryLab: 'Try it in the lab',
+      out: 'Out now', soon: 'Coming soon', prev: 'Previous game', next: 'Next game', more: 'Discover', details: n => 'More about ' + n, tryLab: 'Try it in the lab', soonPlay: 'Coming soon to Google Play',
       tabs: ['Story', 'Trailer', 'Images', 'In short'], trailer: n => 'Watch the ' + n + ' trailer', onYT: 'Open in YouTube', shot: (i, n, g) => 'Screenshot ' + i + ' of ' + n + ' from ' + g,
       stdTitle: n => n + ' games, one person at the controls', numbers: ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'],
       stdText: 'I design and test every game myself, and build them with the help of AI.', stdMore: ' They all start in the lab. The ones you like best move on to Google Play.',
@@ -173,7 +173,7 @@
     const c = scene(g); return Object.assign({ id: g.id, g, soon: true, affiche: c.images[0].url, icone: labIcon(g) }, c, s);
   }).filter(Boolean);
   const LIST = { jeux: OUT, labo: LAB }, VIEWS = ['jeux', 'labo', 'studio', 'infos'];
-  const outText = s => Object.assign({}, s[lang] || s.fr, s.soon ? (({ nom, genre, phrase }) => ({ nom, genre, phrase }))(labText(s.g)) : { nom: s.nom });
+  const outText = s => Object.assign({ nom: s.nom }, s[lang] || s.fr, s.g ? (({ nom, genre, phrase }) => ({ nom, genre, phrase }))(labText(s.g)) : {});
 
   /* ---------- dates de mise à jour (GitHub) ---------- */
   let pushed = (hub.gh && hub.gh.map) || null;
@@ -239,7 +239,8 @@
     if (v === 'jeux') {
       const x = outText(s);
       return '<h2>' + esc(x.nom) + '</h2><p class="g">' + esc(x.genre) + '</p><p class="d">' + esc(x.phrase) + '</p><p class="m">' + esc(x.prix) + '</p><div class="row">' +
-        (s.soon ? '<button type="button" class="btn" data-lab="' + esc(s.id) + '">' + I.play + t.tryLab + '</button>'
+        (s.g ? '<button type="button" class="btn" data-lab="' + esc(s.id) + '">' + I.play + t.tryLab + '</button>'
+          : s.soon ? '<span class="btn wait">' + I.gp + '<span>' + t.soonPlay + '</span></span>'
           : '<a class="btn" href="' + esc(s.play) + '" target="_blank" rel="noopener" aria-label="' + esc(x.nom + t.sep + t.stGet) + '">' + I.gp + 'Google Play</a>') +
         '<button type="button" class="btn o" data-more="' + esc(s.id) + '" aria-label="' + esc(t.details(x.nom)) + '">' + t.more + '</button>' +
         (s.video ? '<button type="button" class="btn o sq" data-film="' + esc(s.id) + '" aria-label="' + esc(t.trailer(x.nom)) + '">' + I.film + '</button>' : '') + '</div>';
@@ -372,7 +373,7 @@
   const tabbed = () => !!(history.state && history.state.ksTab);
   function hashFor() {
     const s = LIST[view] && LIST[view][at[view]];
-    if (!s || (view === 'jeux' && (s.soon || !at.jeux)) || (view === 'labo' && !at.labo)) return '#' + view;
+    if (!s || (view === 'jeux' && (s.g || !at.jeux)) || (view === 'labo' && !at.labo)) return '#' + view;
     return '#' + s.id;
   }
   function address() {          // l'adresse suit le jeu affiché : retour depuis un jeu et lien à partager
@@ -398,7 +399,7 @@
   }
   function route() {
     let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
-    const lab = LAB.findIndex(s => s.id === id), out = OUT.findIndex(s => s.id === id && !s.soon), law = (window.LEGAL || []).findIndex(d => d.id === id);
+    const lab = LAB.findIndex(s => s.id === id), out = OUT.findIndex(s => s.id === id && !s.g), law = (window.LEGAL || []).findIndex(d => d.id === id);
     if (VIEWS.includes(id)) show(id);
     else if (lab >= 0) { at.labo = lab; show('labo'); goTo('labo', lab, 1); }
     else if (out >= 0) { at.jeux = out; show('jeux'); goTo('jeux', out, 1); }
@@ -447,7 +448,7 @@
     sheet(x.nom, P[tab], {
       fond: s.fiche, accent: s.accent, icone: s.icone,
       seg: '<div class="seg" role="group">' + tabs.map(i => '<button type="button" data-tab="' + i + '" aria-pressed="' + (i === tab) + '">' + esc(t.tabs[i]) + '</button>').join('') + '</div>',
-      pied: '<div class="ft">' + (s.soon ? '<button type="button" class="btn" data-x data-lab="' + esc(s.id) + '">' + I.play + t.tryLab + '</button>' : '<a class="btn" href="' + esc(s.play) + '" target="_blank" rel="noopener">' + I.gp + 'Google Play</a>') + '</div>'
+      pied: '<div class="ft">' + (s.g ? '<button type="button" class="btn" data-x data-lab="' + esc(s.id) + '">' + I.play + t.tryLab + '</button>' : s.soon ? '<span class="btn wait">' + I.gp + '<span>' + t.soonPlay + '</span></span>' : '<a class="btn" href="' + esc(s.play) + '" target="_blank" rel="noopener">' + I.gp + 'Google Play</a>') + '</div>'
     });
     $('.bd', D).addEventListener('click', e => {
       const b = e.target.closest('.film .play'); if (!b) return;
