@@ -52,7 +52,7 @@
       fmMissing: 'Il manque le titre ou le message.',
       fmError: "L'envoi n'a pas marché. Vérifie ta connexion et réessaie dans un moment.",
       play: 'Jouer', resume: 'Reprendre', inProgress: 'Partie en cours', noSave: 'Pas encore de partie',
-      fresh: 'Nouvelle version', updated: 'Mis à jour ', frOnly: '', sep: ' : ',
+      fresh: 'Nouvelle version', protoTag: 'Prototype à ses débuts', proto: 'Ce n\'est encore qu\'un prototype à ses débuts\u00a0: il est court, beaucoup de choses vont changer et ta partie peut être perdue.', updated: 'Mis à jour ', frOnly: '', sep: ' : ',
       today: "aujourd'hui", yesterday: 'hier', daysAgo: n => 'il y a ' + n + ' jours', on: d => 'le ' + d, locale: 'fr-FR',
       accTitle: 'Tes parties sur tous tes appareils',
       accBtnOff: 'Tes parties sur tous tes appareils : se connecter', accBtnOn: 'Compte connecté : tes parties sont synchronisées',
@@ -112,7 +112,7 @@
       fmMissing: 'The title or the message is missing.',
       fmError: "Sending didn't work. Check your connection and try again in a moment.",
       play: 'Play', resume: 'Resume', inProgress: 'Game in progress', noSave: 'No save yet',
-      fresh: 'New version', updated: 'Updated ', frOnly: 'In French only for now.', sep: ': ',
+      fresh: 'New version', protoTag: 'Early prototype', proto: 'This is only an early prototype: it is short, a lot will change and your save may be lost.', updated: 'Updated ', frOnly: 'In French only for now.', sep: ': ',
       today: 'today', yesterday: 'yesterday', daysAgo: n => n + ' days ago', on: d => 'on ' + d, locale: 'en-GB',
       accTitle: 'Your games on every device',
       accBtnOff: 'Your games on every device: sign in', accBtnOn: 'Signed in: your games are synced',
@@ -162,7 +162,7 @@
   const labText = g => { const L = (lang === 'en' && g.en) || {}, p = k => L[k] !== undefined ? L[k] : g[k]; return { nom: p('name'), genre: p('genre') || '', phrase: p('court') || p('tagline') || '', long: p('tagline') || '', path: p('path'), extra: p('extra') || [], frOnly: L.frOnly }; };
   const labIcon = g => thumb(g.icon || g.path.split('?')[0] + 'icons/icon-192.png');
   // un jeu sans « scene » dans games.js prend sa couverture et ses couleurs
-  const scene = g => { const s = g.scene || {}; return { fond: s.fond || g.color || DEF, accent: s.accent || g.accent || '#e9b949', fx: s.fx || '', k: s.k || .8, f: s.f || g.focus || '50% 50%', fw: s.fw || s.f || g.focus || '50% 50%', images: [{ url: s.img ? V(s.img) : val(g.cover) }] }; };
+  const scene = g => { const s = g.scene || {}; return { fond: s.fond || g.color || DEF, accent: s.accent || g.accent || '#e9b949', fx: s.fx || '', k: s.k || .8, f: s.f || g.focus || '50% 50%', fw: s.fw || s.f || g.focus || '50% 50%', images: [{ url: s.img ? V(s.imgw && pc.matches ? s.imgw : s.img) : val(g.cover) }] }; };
   // ordre du labo, fixé à l'arrivée : favoris, puis derniers lancés, puis ordre de games.js
   const LAB = GAMES.map((g, i) => [g, i]).sort((a, b) =>
     ((hub.favs[b[0].id] ? 1 : 0) - (hub.favs[a[0].id] ? 1 : 0)) || ((hub.launched[b[0].id] || 0) - (hub.launched[a[0].id] || 0)) || a[1] - b[1])
@@ -198,7 +198,7 @@
   const isFresh = g => { const p = pushedAt(g), last = hub.launched[g.id]; return !!(p && last && new Date(p).getTime() > last); };
   const progress = g => { try { return g.progress ? g.progress(lang) : null; } catch (e) { return null; } };
 
-  /* ---------- vote « mérite le Play Store ? » : une voix par appareil, sans compte ---------- */
+  /* ---------- vote « mérite le Play Store ? » : une voix par compte connecté, sinon une par appareil ---------- */
   const VOTE_API = 'https://ks-sync.keismeystudio.workers.dev/v1/';
   let votes = null;   // { counts: { jeu: { up, down } }, mine: { jeu: 1 | -1 } } une fois chargé
   const voterId = (() => {
@@ -213,6 +213,7 @@
   })();
   function votePost(jeu, v) {
     const body = jeu ? { voter: voterId, jeu, v } : { voter: voterId };
+    try { const a = JSON.parse(localStorage.getItem('ks-account') || 'null'); if (a && a.t) body.t = a.t; } catch (e) {}
     return fetch(VOTE_API + (jeu ? 'vote' : 'vote/list'), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body), credentials: 'omit' })
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(j => {
@@ -222,6 +223,7 @@
         votes = { counts, mine };
       });
   }
+  const voteLoad = () => voterId ? votePost().then(render).catch(() => {}) : 0;
   function voteHtml(id, nom) {
     if (!voterId || !votes) return '';          // serveur injoignable : pas de vote affiché
     const t = T(), c = votes.counts[id] || { up: 0, down: 0 }, my = votes.mine[id];
@@ -244,6 +246,7 @@
     }
     const g = s.g, x = labText(g), st = progress(g), fresh = isFresh(g), cta = st ? t.resume : t.play;
     return '<h2>' + esc(x.nom) + '</h2><p class="g">' + esc(x.genre) + '</p>' +
+      (g.proto ? '<p class="p proto"><span class="new">' + t.protoTag + '</span></p>' : '') +
       (st || fresh ? '<p class="p">' + esc(st ? st.join(' · ') || t.inProgress : '') + (fresh ? '<span class="new">' + t.fresh + '</span>' : '') + '</p>' : '') +
       '<p class="d">' + esc(x.phrase) + '</p><div class="row">' + launch(g, x.path, st ? 'btn long' : 'btn', I.play + cta, cta + t.sep + x.nom) + voteHtml(g.id, x.nom) + favBtn(g.id, x.nom) +
       '<button type="button" class="btn o sq" data-plus="' + esc(g.id) + '" aria-label="' + esc(t.details(x.nom)) + '">' + I.dots + '</button></div>';
@@ -255,7 +258,7 @@
       s.images.map(i => '<img data-src="' + esc(i.url) + '" alt=""' + (i.classe ? ' class="' + i.classe + '"' : '') + '>').join('') + '</div><div class="txt"></div></article>').join('') +
       '<div class="stops" aria-hidden="true">' + '<i></i>'.repeat(list.length) + '</div></div>';
     const b = (s, i) => '<li><button type="button" data-i="' + i + '"><img src="' + esc(v === 'jeux' ? s.affiche : labIcon(s.g)) + '" alt=""></button></li>';
-    $('#' + v + ' .dock').innerHTML = v === 'labo' ? '<ul>' + list.map(b).join('') + '</ul>'
+    $('#' + v + ' .dock').innerHTML = v === 'labo' ? '<ul style="--c2:' + Math.max(5, Math.ceil(list.length / 2)) + ';--c1:' + Math.max(10, list.length) + '">' + list.map(b).join('') + '</ul>'
       : [[false, 'out'], [true, 'soon']].map(([soon, k]) => list.some(s => !!s.soon === soon) ? '<div><small data-i18n="' + k + '"></small><ul>' + list.map((s, i) => !!s.soon === soon ? b(s, i) : '').join('') + '</ul></div>' : '').join('');
     $('#' + v).insertAdjacentHTML('beforeend', '<div class="arr"><button type="button" class="rnd" data-step="-1" data-i18n-aria="prev">' + I.left + '</button><button type="button" class="rnd" data-step="1" data-i18n-aria="next">' + I.right + '</button></div>');
   }
@@ -459,7 +462,7 @@
   function plus(id) {          // fiche d'un jeu du labo
     const s = LAB.find(x => x.id === id), g = s.g, x = labText(g), t = T(), st = progress(g), p = pushedAt(g), cta = st ? t.resume : t.play;
     const l = [[t.inProgress, st ? st.join(' · ') : t.noSave]]; if (p) l.push([t.updated.trim(), ago(p)]);
-    sheet(x.nom, '<p class="big">' + esc(x.long) + '</p>' + (x.frOnly && t.frOnly ? '<p class="note">' + esc(t.frOnly) + '</p>' : '') + rows(l) +
+    sheet(x.nom, '<p class="big">' + esc(x.long) + '</p>' + (g.proto ? '<p class="note">' + esc(t.proto) + '</p>' : '') + (x.frOnly && t.frOnly ? '<p class="note">' + esc(t.frOnly) + '</p>' : '') + rows(l) +
       '<div class="row">' + x.extra.map(e => launch(g, e.path, 'btn o', esc(t.otherLang), e.label)).join('') + '<button type="button" class="btn o" data-avis="' + esc(x.nom) + '">' + t.voteAvis + '</button></div>',
       { auto: 1, accent: s.accent, icone: labIcon(g), pied: '<div class="ft">' + launch(g, x.path, 'btn', I.play + cta) + '</div>' });
   }
@@ -694,7 +697,7 @@
   async function onCredential(resp) {
     $('#acc-err').hidden = true;
     syncing = true;
-    try { after(await ACC.login(resp.credential), true); }
+    try { after(await ACC.login(resp.credential), true); voteLoad(); }
     catch (e) {
       syncing = false; paintAccount();
       if (ACC.signedIn()) { toast(T().accSyncErr); return; }   // connecté, mais le rapprochement a échoué : on réessaiera
@@ -776,11 +779,11 @@
     paintAccount();
     $('#acc-choose').addEventListener('click', openSync);
     $('#acc-sync').addEventListener('click', () => reconcile(true));
-    $('#acc-out-btn').addEventListener('click', async () => { await ACC.logout(); conflicts = []; paintAccount(); toast(T().accBye); });
+    $('#acc-out-btn').addEventListener('click', async () => { await ACC.logout(); conflicts = []; paintAccount(); voteLoad(); toast(T().accBye); });
     $('#acc-del').addEventListener('click', async () => {
       const t = T();
       if (!(await ask(t.accDelTitle, t.accDelText, t.accDelYes))) return;
-      try { await ACC.remove(); conflicts = []; paintAccount(); toast(t.accDeleted); }
+      try { await ACC.remove(); conflicts = []; paintAccount(); voteLoad(); toast(t.accDeleted); }
       catch (e) { toast(t.accSyncErr); }
     });
     if (ACC.signedIn()) reconcile(false);
@@ -950,7 +953,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; render(); if (ps && ps.length && !fxRun) fxRun = requestAnimationFrame(tick); });
   addEventListener('pageshow', e => { if (e.persisted) render(); });      // retour depuis un jeu : progression à jour
   pushes().then(m => { if (m) { pushed = m; render(); } });
-  if (voterId) votePost().then(render).catch(() => {});
+  voteLoad();
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

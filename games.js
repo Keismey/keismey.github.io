@@ -13,7 +13,9 @@
               img    : illustration en hauteur, dans visuels/<img>.webp
               f, fw  : cadrage sur téléphone et sur ordinateur (object-position CSS)
               fx     : particules (fire, stars, dust, snow, soul, ember, bubble)
+              imgw   : autre illustration, en largeur, pour ordinateur (facultatif)
               fond, accent : couleurs de l'écran ; k : taille du titre sur ordinateur (1 = normale)
+  - proto   : true pour un jeu à ses tout débuts (étiquette « Prototype » et avertissement dans la fiche)
   - extra   : liens secondaires (autre langue, etc.)
   - en      : ce qui change quand le hub est en anglais (genre, tagline, path, extra…).
               Sans path anglais, le jeu s'ouvre dans sa version française (frOnly: true l'indique).
@@ -354,6 +356,36 @@ window.GAMES = [
       out.push((en ? 'Regions ' : 'Contrées ') + ids.length + '/8');
       const stars = ids.reduce((a, k) => a + (s.progress[k].stars || 0), 0);
       if (stars) out.push(stars + ' ★');
+      return out;
+    }
+  },
+  {
+    id: 'trognons-et-donjons',
+    name: 'Trognons & Donjons',
+    genre: 'Aventure en donjon',
+    tagline: 'Descends dans les Racines, sauve les trognons et fais-les grandir dans ton refuge. Ils t’aideront à descendre plus loin.',
+    court: 'Sauve les trognons du donjon et fais-les grandir au refuge.',
+    proto: true,
+    scene: { img: 'trognons', f: '50% 12%', fw: '50% 14%', fx: 'dust', fond: '#1d3316', accent: '#ffb25c', k: .7 },
+    path: '/Trognons-et-Donjons/',
+    repo: 'Trognons-et-Donjons',
+    icon: '/visuels/i-trognons.webp',
+    cover: '/visuels/trognons.webp',
+    focus: '50% 14%',
+    color: '#1d3316',
+    accent: '#ffb25c',
+    en: {
+      genre: 'Dungeon adventure',
+      tagline: 'Go down into the Roots, rescue the trognons and raise them at your refuge. They will help you go deeper.',
+      court: 'Rescue the trognons from the dungeon and raise them at your refuge.',
+      frOnly: true
+    },
+    progress(lang) {
+      const s = JSON.parse(localStorage.getItem('trognons-et-donjons-proto') || 'null');
+      if (!s) return null;
+      const en = lang === 'en', n = (s.trognons || []).length, out = [];
+      if (s.record) out.push((en ? 'Floor ' : 'Étage ') + s.record);
+      if (n) out.push(n + (n > 1 ? ' trognons' : ' trognon'));
       return out;
     }
   }
