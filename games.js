@@ -360,6 +360,38 @@ window.GAMES = [
     }
   },
   {
+    id: 'chantehoule',
+    name: 'Chantehoule',
+    genre: 'Rythme & stratégie en mer',
+    tagline: 'Chante quatre signes en mesure et l’équipage suit : avancer, tirer, tenir bon ou écoper face aux bêtes de la mer.',
+    court: 'Chante en rythme, et l’équipage suit tes ordres.',
+    proto: true,
+    scene: { img: 'chantehoule', imgw: 'chantehoule-pc', f: '50% 50%', fw: '82% 50%', fx: 'dust', fond: '#0f3a44', accent: '#ffb08a' },
+    path: '/Souquez/?lang=fr',
+    repo: 'Souquez',
+    icon: '/visuels/i-chantehoule.webp',
+    cover: '/visuels/chantehoule-pc.webp',
+    focus: '82% 50%',
+    color: '#0f3a44',
+    accent: '#ffb08a',
+    extra: [{ label: 'Play in English', path: '/Souquez/?lang=en' }],
+    en: {
+      name: 'Shantide',
+      genre: 'Rhythm & strategy at sea',
+      tagline: 'Sing four signs in time and the crew follows: sail on, fire, hold fast or bail out against the beasts of the sea.',
+      court: 'Sing in rhythm, and the crew follows your orders.',
+      path: '/Souquez/?lang=en',
+      extra: [{ label: 'Jouer en Français', path: '/Souquez/?lang=fr' }]
+    },
+    progress(lang) {
+      const s = JSON.parse(localStorage.getItem('chantehoule.save') || 'null');
+      if (!s) return null;
+      const n = Object.keys(s.missions || {}).length;
+      if (!n) return null;
+      return [n + (lang === 'en' ? (n > 1 ? ' missions won' : ' mission won') : (n > 1 ? ' missions réussies' : ' mission réussie'))];
+    }
+  },
+  {
     id: 'trognons-et-donjons',
     name: 'Trognons & Donjons',
     genre: 'Aventure en donjon',
