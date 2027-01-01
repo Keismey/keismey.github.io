@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Keismey Studio · Le Labo</title>
-<meta name="description" content="Le labo de Keismey Studio : des jeux gratuits et sans pub, en test avant leur sortie sur le Play Store. Joue avant tout le monde, donne ton avis et choisis ceux qui sortent.">
+<title>Keismey Studio · Jeux et labo</title>
+<meta name="description" content="Keismey Studio, un studio de jeux vidéo d'une seule personne : Lanterval, Oxyblox et Pico-Clinic sur Google Play, et un labo de jeux gratuits et sans pub à tester avant leur sortie.">
 <link rel="canonical" href="https://keismey.github.io/">
 <meta name="google-site-verification" content="TNgyUQ_GEyz5-FCoHrT6gqRLC1mB8N1XT_FPq2qZ8U8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keismey Studio">
-<meta property="og:title" content="Keismey Studio · Le Labo — joue avant tout le monde">
-<meta property="og:description" content="Le labo de Keismey Studio : des jeux gratuits et sans pub, en test avant leur sortie sur le Play Store. Joue avant tout le monde, donne ton avis et choisis ceux qui sortent.">
+<meta property="og:title" content="Keismey Studio · Jeux et labo">
+<meta property="og:description" content="Keismey Studio, un studio de jeux vidéo d'une seule personne : Lanterval, Oxyblox et Pico-Clinic sur Google Play, et un labo de jeux gratuits et sans pub à tester avant leur sortie.">
 <meta property="og:url" content="https://keismey.github.io/">
 <meta property="og:image" content="https://keismey.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,10 +19,10 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Keismey Studio · Le Labo — joue avant tout le monde">
-<meta name="twitter:description" content="Le labo de Keismey Studio : des jeux gratuits et sans pub, en test avant leur sortie sur le Play Store. Joue avant tout le monde, donne ton avis et choisis ceux qui sortent.">
+<meta name="twitter:title" content="Keismey Studio · Jeux et labo">
+<meta name="twitter:description" content="Keismey Studio, un studio de jeux vidéo d'une seule personne : Lanterval, Oxyblox et Pico-Clinic sur Google Play, et un labo de jeux gratuits et sans pub à tester avant leur sortie.">
 <meta name="twitter:image" content="https://keismey.github.io/og.jpg">
-<meta name="theme-color" content="#10181b">
+<meta name="theme-color" content="#14162a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -30,392 +30,62 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Keismey">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preload" href="fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Alegreya";src:url(fonts/alegreya.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Alegreya";src:url(fonts/alegreya-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
-@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
-
-:root{
-  --ink:#10181b;
-  --parch:#efe6d0;
-  --muted:rgba(239,230,208,.7);
-  --faint:rgba(239,230,208,.14);
-  --ember:#e8923a;
-  --bg:var(--ink);
-  --accent:var(--ember);
-  --serif:"Alegreya",Georgia,"Times New Roman",serif;
-  --sans:"Alegreya Sans","Segoe UI",Roboto,system-ui,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--ink)}
-body{
-  margin:0;min-height:100vh;min-height:100dvh;
-  background:var(--bg);color:var(--parch);
-  font:400 1.0625rem/1.5 var(--sans);
-  transition:background-color .9s ease;
-  -webkit-tap-highlight-color:transparent;
-  overflow-x:hidden;
-}
-/* halo : la couverture du jeu à l'écran, très floue, éclaire la pièce */
-.halo{position:fixed;inset:-20vh -20vw auto;height:90vh;z-index:0;pointer-events:none;
-  background-size:cover;background-position:center;filter:blur(70px) saturate(1.3);opacity:.32;
-  transition:opacity .6s ease;mask-image:linear-gradient(#000 30%,transparent);-webkit-mask-image:linear-gradient(#000 30%,transparent)}
-.halo.swap{opacity:0}
-
-.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;
-  padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 84px)}
-
-header{display:flex;align-items:center;flex-wrap:wrap;gap:10px 8px;min-height:48px}
-.mark{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:inherit}
-.mark img{width:36px;height:36px;border-radius:10px;display:block}
-.mark span{font:italic 700 1.375rem/1 var(--serif);letter-spacing:.01em}
-.mark .lab{font-style:normal;color:var(--accent)}
-.mark small{display:block;font:400 .8125rem/1.2 var(--sans);color:var(--muted);font-style:normal;letter-spacing:0;margin-top:3px}
-header .grow{flex:1}
-.install{font:700 .9375rem/1 var(--sans);color:var(--ink);background:var(--parch);border:0;border-radius:999px;
-  padding:11px 16px;min-height:44px;cursor:pointer}
-.install[hidden]{display:none}
-.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(0,0,0,.28);box-shadow:0 0 0 1px var(--faint) inset}
-.lang button{min-width:44px;min-height:44px;padding:0 9px;border:0;border-radius:999px;background:none;color:var(--muted);
-  font:700 .875rem/1 var(--sans);letter-spacing:.04em;cursor:pointer;transition:background-color .2s,color .2s}
-.lang button[aria-pressed=true]{background:var(--parch);color:var(--ink)}
-.fronly{margin:-6px 0 14px;color:var(--muted);font-size:.875rem;font-style:italic}
-.list .fronly{display:none}
-
-/* accroche : ce qu'est le hub, en une phrase */
-.pitch{margin:22px 0 0;max-width:34ch;font:italic 600 1.25rem/1.3 var(--serif);color:var(--parch);text-wrap:balance}
-/* présentation : quelques textes courts qui défilent (balayage, petits points) */
-.intro{margin:14px 0 18px;max-width:580px}
-.slides{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:22px;outline-offset:3px}
-.slides::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;padding:18px 20px 20px;border-radius:22px;
-  background:rgba(0,0,0,.24);box-shadow:0 0 0 1px var(--faint) inset}
-.slide h2{margin:0 0 6px;font:700 1.5rem/1.15 var(--serif)}
-.slide p{margin:0;color:var(--muted)}
-.slide p b{color:var(--parch);font-weight:700}
-.slide .go{display:inline-block;margin-left:6px;color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
-.slide .go:hover{text-decoration:underline}
-.slide time{display:block;margin-top:6px;font-size:.875rem;color:var(--muted);opacity:.8}
-.dots{display:flex;gap:0;margin:2px 0 0 -14px}
-.dots button{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-.dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:var(--faint);box-shadow:0 0 0 1px rgba(239,230,208,.25) inset;transition:width .25s ease,background-color .25s ease}
-.dots button[aria-current=true]::before{width:22px;background:var(--accent);box-shadow:none}
-@media (prefers-reduced-motion:reduce){.dots button::before{transition:none}}
-
-/* choix de l'affichage : grand ou liste */
-.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 26px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.nw{white-space:nowrap}
-.bell{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:50px;height:48px;padding:0 5px;
-  border:0;border-radius:14px;background:rgba(0,0,0,.28);box-shadow:0 0 0 1px var(--faint) inset;color:var(--muted);font:700 .9375rem/1 var(--sans);cursor:pointer;
-  transition:background-color .2s,color .2s}
-.bell .word{font:700 .6875rem/1 var(--sans);letter-spacing:.01em}
-.bell[hidden]{display:none}
-.favfilter{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 15px 0 12px;border:0;border-radius:999px;
-  background:rgba(0,0,0,.28);box-shadow:0 0 0 1px var(--faint) inset;color:var(--muted);font:700 .9375rem/1 var(--sans);cursor:pointer;
-  transition:background-color .2s,color .2s}
-.favfilter svg{width:18px;height:18px;fill:none}
-.favfilter[aria-pressed=true]{background:var(--parch);color:var(--ink);box-shadow:none}
-.favfilter[aria-pressed=true] svg{fill:currentColor}
-.favfilter:focus-visible{border-radius:999px}
-.bell svg{width:18px;height:18px}
-.bell .on{display:none}
-.bell[aria-pressed=true]{background:var(--parch);color:var(--ink);box-shadow:none}
-.bell[aria-pressed=true] .on{display:block}.bell[aria-pressed=true] .off{display:none}
-.bell:focus-visible{border-radius:14px}
-.accbtn{position:relative}
-/* petits écrans : l'en-tête tient sur une ligne (le sélecteur de langue ne montre que l'autre langue) */
-@media (max-width:440px){
-  header{gap:10px 6px}
-  header .grow{display:none}
-  .mark{margin-right:auto}
-  .lang button[aria-pressed=true]{display:none}
-}
-@media (max-width:374px){
-  header{gap:10px 4px}
-  .mark span{font-size:1.25rem}
-  .bell{min-width:46px;padding:0 3px}
-  .lang{padding:0}
-}
-.accbtn .dot{position:absolute;top:4px;right:6px;width:10px;height:10px;border-radius:99px;background:var(--ember);box-shadow:0 0 0 2px var(--ink)}
-.accbtn.ok{color:var(--parch)}
-.accbtn.ok .dot{display:none}
-.accbtn.warn .dot{background:var(--ember)}
-.toast{position:fixed;z-index:6;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);transform:translate(-50%,10px);
-  width:min(420px,calc(100% - 32px));padding:14px 16px;border-radius:16px;background:var(--parch);color:var(--ink);
-  font-size:.9375rem;line-height:1.4;box-shadow:0 14px 34px -10px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.view{display:inline-flex;gap:4px;padding:4px;margin:0;border-radius:999px;background:rgba(0,0,0,.28);
-  box-shadow:0 0 0 1px var(--faint) inset}
-.view button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border:0;border-radius:999px;
-  background:none;color:var(--muted);font:700 .9375rem/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
-.view button svg{width:16px;height:16px}
-.view button[aria-pressed=true]{background:var(--parch);color:var(--ink)}
-
-.games{display:grid;gap:44px}
-@media (min-width:880px){.games:not(.list){grid-template-columns:1fr 1fr;gap:40px 32px}}
-
-.game{--g-accent:var(--accent);scroll-margin-top:16px}
-.game.flash{animation:flashg 1.4s ease}
-@keyframes flashg{30%{box-shadow:0 0 0 2px var(--parch);border-radius:22px}}
-.cover{position:relative;display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:rgba(0,0,0,.35);
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06) inset}
-.cover>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
-.cover .icon{position:absolute;left:14px;bottom:14px;z-index:1;width:54px;height:54px;border-radius:14px;
-  box-shadow:0 6px 18px rgba(0,0,0,.5);object-fit:cover}
-.badge{position:absolute;right:12px;top:12px;z-index:1;font:700 .8125rem/1 var(--sans);
-  background:var(--g-accent);color:var(--ink);padding:7px 11px;border-radius:999px}
-
-.genre{margin:18px 0 2px;color:var(--g-accent);font-weight:700;font-size:.9375rem}
-.game h2{font:700 clamp(1.875rem,7.5vw,2.625rem)/1.04 var(--serif);margin:0 0 8px;letter-spacing:-.005em;text-wrap:balance}
-.tagline{margin:0 0 14px;color:var(--muted);max-width:44ch}
-
-.state{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
-.state li{font-size:.9375rem;padding:5px 11px;border-radius:999px;background:var(--faint);line-height:1.3}
-.state li.lead{background:none;padding-left:0;color:var(--parch);font-weight:700}
-.state li.quiet{background:none;padding-left:0;color:var(--muted)}
-
-.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
-.play{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;
-  border-radius:999px;background:var(--g-accent);color:var(--ink);text-decoration:none;
-  font:700 1.0625rem/1 var(--sans);box-shadow:0 10px 26px -12px var(--g-accent)}
-.play svg{width:16px;height:16px}
-.play:active{transform:scale(.97)}
-.alt{display:inline-flex;align-items:center;gap:7px;height:52px;padding:0 16px;border-radius:999px;background:rgba(0,0,0,.28);
-  box-shadow:0 0 0 1px var(--faint) inset;color:var(--muted);text-decoration:none;font:700 .875rem/1 var(--sans);letter-spacing:.06em}
-.alt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.alt:active{transform:scale(.95)}
-.star{display:inline-grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:999px;cursor:pointer;
-  background:rgba(0,0,0,.28);box-shadow:0 0 0 1px var(--faint) inset;color:var(--muted);transition:color .2s,transform .15s}
-.star svg{width:22px;height:22px;fill:none}
-.star[aria-pressed=true]{color:var(--g-accent)}
-.star[aria-pressed=true] svg{fill:currentColor}
-.star:active{transform:scale(.92)}
-.star:focus-visible{border-radius:999px}
-.empty{margin:8px 0 0;padding:22px 20px;border-radius:20px;color:var(--muted);background:rgba(0,0,0,.22);box-shadow:0 0 0 1px var(--faint) inset;max-width:52ch}
-.vote{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--faint)}
-.vote .q{font-weight:700;font-size:.9375rem;margin-right:4px}
-.vb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;cursor:pointer;
-  background:rgba(0,0,0,.28);box-shadow:0 0 0 1px var(--faint) inset;color:var(--parch);font:700 .9375rem/1 var(--sans)}
-.vb[aria-pressed=true]{background:var(--g-accent);color:var(--ink);box-shadow:none}
-.vb:active{transform:scale(.95)}
-.vb:disabled{opacity:.6}
-.vote .avis{min-height:44px;padding:0 6px;border:0;background:none;color:var(--muted);font:700 .9375rem/1 var(--sans);
-  text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.updated{width:100%;margin:12px 0 0;color:var(--muted);font-size:.875rem}
-
-/* ---------- mode liste ---------- */
-.games.list{gap:10px;max-width:760px}
-.list .game{display:grid;grid-template-columns:56px 1fr auto auto;grid-template-areas:"cover title fav play" "cover meta fav play";
-  align-items:center;column-gap:10px;padding:10px 12px 10px 10px;border-radius:20px;background:rgba(0,0,0,.22);
-  box-shadow:0 0 0 1px var(--faint) inset}
-.list .cover{grid-area:cover;width:56px;aspect-ratio:1;border-radius:16px;box-shadow:0 6px 16px -6px rgba(0,0,0,.7);align-self:center}
-.list .cover>img:first-child,.list .cover::after{display:none}
-.list .cover .icon{inset:0;width:100%;height:100%;border-radius:0;box-shadow:none}
-.list .badge{font-size:0;padding:0;width:12px;height:12px;top:4px;right:4px;box-shadow:0 0 0 2px var(--ink)}
-.list .game h2{grid-area:title;align-self:end;font-size:1.1875rem;line-height:1.15;margin:0;text-wrap:pretty}
-.list .genre,.list .state{grid-area:meta;align-self:start;margin:2px 0 0;font-size:.875rem;line-height:1.3}
-.list .has-save .genre,.list .game:not(.has-save) .state{display:none}
-.list .state{display:block;color:var(--muted)}
-.list .state li{display:inline;padding:0;background:none;font-size:inherit}
-.list .state li.lead{display:none}
-.list .state li:not(.lead):not(:last-child)::after{content:", "}
-.list .tagline,.list .alt,.list .updated,.list .vote .avis{display:none}
-.list .vote{grid-column:1/-1;margin:10px 0 0;padding-top:8px;gap:6px}
-.list .vote .q{font-size:.875rem;color:var(--muted);margin-right:auto}
-.list .vb{min-height:40px;padding:0 12px;font-size:.875rem}
-.list .vote:not([role]){display:none}
-.list .actions{display:contents}
-.list .star{grid-area:fav;width:44px;height:44px;background:none;box-shadow:none;margin-right:-8px}
-.list .play{grid-area:play;width:52px;min-height:52px;padding:0;box-shadow:0 8px 20px -10px var(--g-accent)}
-.list .play svg{width:18px;height:18px;margin-left:3px}
-.list .play .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-.support{margin-top:56px;padding:22px 20px;border-radius:22px;background:rgba(0,0,0,.24);box-shadow:0 0 0 1px var(--faint) inset;
-  display:grid;gap:14px;justify-items:start}
-.support h2{margin:0;font:700 1.5rem/1.15 var(--serif)}
-.support p{margin:0;color:var(--muted);max-width:46ch}
-.kofi{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;
-  background:var(--parch);color:var(--ink);text-decoration:none;font:700 1rem/1 var(--sans)}
-.kofi svg{width:20px;height:20px}
-.kofi:active{transform:scale(.97)}
-.kofi:focus-visible{border-radius:999px}
-.support small{color:var(--muted);font-size:.8125rem}
-.support.flash{animation:flash 1.2s ease}
-@keyframes flash{0%,100%{box-shadow:0 0 0 1px var(--faint) inset}30%{box-shadow:0 0 0 2px var(--parch) inset}}
-/* ---------- sortis sur le Play Store ---------- */
-.store{margin-top:56px;display:grid;gap:12px}
-.store h2{margin:0;font:700 1.5rem/1.15 var(--serif)}
-.store>p{margin:0;color:var(--muted);max-width:46ch}
-.store ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.store li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 12px 10px 18px;
-  border-radius:18px;background:rgba(0,0,0,.24);box-shadow:0 0 0 1px var(--faint) inset}
-.store b{font:700 1.125rem/1.2 var(--serif)}
-.store .gp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;flex-shrink:0;
-  background:var(--parch);color:var(--ink);text-decoration:none;font:700 .9375rem/1 var(--sans)}
-.store .gp svg{width:18px;height:18px}
-.store .gp:active{transform:scale(.97)}
-.store .soon{flex-shrink:0;padding:8px 14px;border-radius:999px;box-shadow:0 0 0 1px var(--faint) inset;color:var(--muted);font:600 .875rem/1 var(--sans)}
-.store + .account:not([hidden]){margin-top:18px}
-/* ---------- compte : synchro des sauvegardes ---------- */
-.account{margin-top:56px;padding:22px 20px;border-radius:22px;background:rgba(0,0,0,.24);box-shadow:0 0 0 1px var(--faint) inset;
-  display:grid;gap:14px;justify-items:start}
-.account[hidden]{display:none}
-.account h2{margin:0;font:700 1.5rem/1.15 var(--serif)}
-.account p{margin:0;color:var(--muted);max-width:48ch}
-.account .warn{padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.28);color:var(--parch);font-size:.9375rem}
-.account .row{display:flex;flex-wrap:wrap;gap:10px}
-.account .part{display:grid;gap:14px;justify-items:start}
-.account .msg{padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.28);box-shadow:0 0 0 1px #e8743a inset;color:var(--parch)}
-.account .status{color:var(--parch);font-weight:700}
-.account .conf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-radius:14px;
-  box-shadow:0 0 0 1px var(--ember) inset;color:var(--parch)}
-.account .conf[hidden],.account [hidden]{display:none}
-.account small{color:var(--muted);font-size:.8125rem}
-.account small a,footer a{color:inherit;display:inline-block;padding:13px 2px;margin:-13px -2px}
-.account .del{min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:400 .875rem/1.4 var(--sans);text-decoration:underline;cursor:pointer}
-.account:not([hidden]) + .support{margin-top:18px}
-.account{scroll-margin-top:16px}
-.gbtn-w{width:100%;max-width:400px}
-/* Bouton Google : cadre découpé à la forme exacte de la pilule (40 px de haut). La page de Google déborde
-   de quelques pixels autour du bouton, et ce débord apparaît en blanc dans la version « Continuer en tant que… ».
-   Thème clair déclaré : sinon le navigateur peint un fond blanc derrière (le hub est en thème sombre). */
-.gbtn{height:40px;max-width:100%;border-radius:20px;overflow:hidden;color-scheme:light;isolation:isolate;background:#202124}
-.gbtn iframe{color-scheme:light}
-.account.flash{animation:flash 1.2s ease}
-.sync .game-c{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--faint)}
-.sync .game-c:first-of-type{border-top:0;padding-top:0}
-.sync .game-c h3{margin:0;font:700 1.125rem/1.2 var(--serif)}
-.sync .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sync .opt{display:grid;gap:6px;align-content:start;padding:12px;border-radius:14px;background:rgba(0,0,0,.28);box-shadow:0 0 0 1px var(--faint) inset}
-.sync .opt b{font-size:.9375rem}
-.sync .opt span{color:var(--muted);font-size:.875rem;line-height:1.35}
-.sync .opt .btn{min-height:40px;padding:0 14px;justify-content:center;font-size:.9375rem;margin-top:4px}
-.sync .opt.chosen{box-shadow:0 0 0 2px var(--parch) inset}
-@media (max-width:360px){.sync .opts{grid-template-columns:1fr}}
-/* ---------- contact : avis, bug, idée + réseaux ---------- */
-.contact{margin-top:18px;padding:22px 20px;border-radius:22px;background:rgba(0,0,0,.24);box-shadow:0 0 0 1px var(--faint) inset;
-  display:grid;gap:14px;justify-items:start}
-.contact h2{margin:0;font:700 1.5rem/1.15 var(--serif)}
-.contact p{margin:0;color:var(--muted);max-width:46ch}
-.contact .row{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:0;border-radius:999px;cursor:pointer;
-  text-decoration:none;font:700 1rem/1 var(--sans)}
-.btn svg{width:18px;height:18px}
-.btn.solid{background:var(--parch);color:var(--ink)}
-.btn.ghost{background:rgba(0,0,0,.28);color:var(--parch);box-shadow:0 0 0 1px var(--faint) inset}
-.btn:active{transform:scale(.97)}
-.btn:focus-visible{border-radius:999px}
-.btn[disabled]{opacity:.6;cursor:default}
-
-dialog.form{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:24px;
-  background:#16211f;color:var(--parch);box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px var(--faint) inset;overflow:auto}
-dialog.form::backdrop{background:rgba(5,8,10,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.form .in{padding:22px 20px 20px;display:grid;gap:16px}
-.form .top{display:flex;align-items:flex-start;gap:12px}
-.form .top h2{flex:1;margin:0;font:700 1.5rem/1.15 var(--serif)}
-.form .x{display:inline-grid;place-items:center;width:44px;height:44px;margin:-8px -8px 0 0;padding:0;border:0;border-radius:999px;
-  background:none;color:var(--muted);cursor:pointer}
-.form .x svg{width:20px;height:20px}
-.form label{display:grid;gap:6px;font-weight:700;font-size:.9375rem}
-.form input,.form select,.form textarea{width:100%;min-height:48px;padding:12px 14px;border:0;border-radius:14px;
-  background:rgba(0,0,0,.32);color:var(--parch);box-shadow:0 0 0 1px var(--faint) inset;font:400 1rem/1.4 var(--sans)}
-.form select{appearance:none;-webkit-appearance:none;padding-right:42px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23efe6d0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
-.form select option{background:#16211f;color:var(--parch)}
-.form textarea{min-height:140px;resize:vertical}
-.form input:focus,.form select:focus,.form textarea:focus{outline:none;box-shadow:0 0 0 2px var(--accent) inset}
-.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form .note{margin:0;color:var(--muted);font-size:.8125rem}
-.form .msg{margin:0;padding:12px 14px;border-radius:14px;font-size:.9375rem;background:rgba(0,0,0,.28)}
-.form .msg[hidden]{display:none}
-.form .msg.err{box-shadow:0 0 0 1px #e8743a inset}
-.form .done{display:grid;gap:14px;justify-items:start;padding:8px 0 4px}
-.form .done[hidden],.form .fields[hidden]{display:none}
-.form .done p{margin:0;color:var(--muted)}
-.form .fields{display:grid;gap:16px}
-.form .fields .btn{justify-content:center}
-
-footer{margin-top:32px;padding-top:20px;border-top:1px solid var(--faint);color:var(--muted);font-size:.875rem;display:grid;gap:8px}
-footer p{margin:0;max-width:52ch}
-.ios[hidden]{display:none}
-
-a:focus-visible,button:focus-visible{outline:3px solid var(--parch);outline-offset:3px;border-radius:12px}
-.play:focus-visible{border-radius:999px}
-
-/* une seule entrée en scène, au chargement */
-@media (prefers-reduced-motion:no-preference){
-  .enter .game{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-  .enter .game:nth-child(2){animation-delay:.08s}.enter .game:nth-child(3){animation-delay:.16s}.enter .game:nth-child(n+4){animation-delay:.22s}
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-}
-@media (prefers-reduced-motion:reduce){body,.halo{transition:none}}
-</style>
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="halo" id="halo" aria-hidden="true"></div>
-<div class="wrap">
-  <header>
-    <a class="mark" href="./" data-i18n-aria="home" aria-label="Keismey Studio, accueil">
-      <img src="icons/icon-192.png" alt="" width="36" height="36">
-      <span>Keismey Studio <i class="lab">Labo</i><small id="count"></small></span>
-    </a>
-    <div class="grow"></div>
-    <button class="install" id="install" data-i18n="install" hidden>Installer</button>
-    <button type="button" class="bell accbtn" id="accbtn" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.1 4.5 4.5 0 0 0 7 18Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 15.5v-5m0 0-2.2 2.2M12 10.5l2.2 2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="word" aria-hidden="true" data-i18n="accWord">Compte</span>
-      <span class="dot" aria-hidden="true"></span>
-      <span class="sr" id="accbtn-label">Tes parties sur tous tes appareils</span>
-    </button>
-    <button type="button" class="bell" id="bell" aria-pressed="false" hidden>
-      <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" fill="currentColor"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span class="word" aria-hidden="true" data-i18n="bellWord">Alertes</span>
-      <span id="bell-label" class="sr">Me prévenir</span>
-    </button>
-    <div class="lang" role="group" data-i18n-aria="lang" aria-label="Langue">
-      <button type="button" data-lang="fr" lang="fr" aria-pressed="true" aria-label="Français">FR</button>
-      <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+<header class="top">
+  <button type="button" class="logo" data-go="jeux" data-i18n-aria="home" aria-label="Keismey Studio, accueil"><img src="visuels/logo.webp" alt="" width="38" height="38">Keismey Studio</button>
+  <div class="lang" role="group" data-i18n-aria="lang" aria-label="Langue"><button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
+  <a class="rnd" href="https://ko-fi.com/keismey" target="_blank" rel="noopener" data-i18n-aria="supBtn" aria-label="Soutenir sur Ko-fi"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/></svg></a>
+  <button type="button" class="rnd" id="bell" aria-pressed="false" aria-label="Me prévenir" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg></button>
+  <button type="button" class="rnd" id="accbtn" aria-label="Compte" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg><span class="dot" id="acc-dot" hidden></span></button>
+</header>
+
+<main>
+  <section class="view" id="jeux" data-i18n-aria="vJeux" aria-label="Jeux sortis"><h1 class="sr" data-i18n="h1Jeux">Les jeux de Keismey Studio</h1><div class="rail" tabindex="0" data-i18n-aria="rail" aria-label="Jeux, à faire défiler de côté"></div><div class="dock"></div></section>
+  <section class="view" id="labo" data-i18n-aria="vLabo" aria-label="Le labo"><h1 class="sr" data-i18n="h1Labo">Le labo : les jeux en test</h1><div class="rail" tabindex="0" data-i18n-aria="rail" aria-label="Jeux, à faire défiler de côté"></div><div class="dock"></div></section>
+  <section class="view" id="studio" data-i18n-aria="vStudio" aria-label="Le studio">
+    <div class="wall" aria-hidden="true"></div>
+    <div class="std">
+      <h1 id="std-title"></h1>
+      <p><span data-i18n="stdText"></span><span class="lng" data-i18n="stdMore"></span></p>
+      <div class="soc" id="soc"></div>
+      <div class="row"><button type="button" class="btn" id="open-form" data-i18n="ctBtn">Écrire au studio</button><a class="btn o" href="https://ko-fi.com/keismey" target="_blank" rel="noopener" data-i18n-aria="supBtn" aria-label="Soutenir sur Ko-fi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/></svg>Ko-fi</a></div>
     </div>
-  </header>
-
-  <h1 class="pitch" data-i18n="siteTitle">Joue avant tout le monde. Ton avis décide de la suite.</h1>
-  <section class="intro" id="intro" aria-roledescription="carousel" data-i18n-aria="introLabel" aria-label="Présentation du studio">
-    <div class="slides" id="slides" tabindex="0"></div>
-    <div class="dots" id="dots" role="group"></div>
   </section>
-
-  <div class="toolbar">
-  <div class="view" role="group" data-i18n-aria="view" aria-label="Affichage des jeux">
-    <button type="button" data-view="grand" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="8" rx="2" fill="currentColor"/><rect x="1.5" y="11.5" width="13" height="3" rx="1.5" fill="currentColor" opacity=".55"/></svg><span data-i18n="big">Grand</span></button>
-    <button type="button" data-view="liste" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="4" height="4" rx="1.2" fill="currentColor"/><rect x="7.5" y="3" width="7" height="2" rx="1" fill="currentColor"/><rect x="1.5" y="10" width="4" height="4" rx="1.2" fill="currentColor"/><rect x="7.5" y="11" width="7" height="2" rx="1" fill="currentColor"/></svg><span data-i18n="list">Liste</span></button>
-  </div>
-  <button type="button" class="favfilter" id="favfilter" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="favFilter">Favoris</span></button>
-  </div>
-
-  <main class="games enter" id="games"></main>
-
-  <section class="store" id="store" aria-labelledby="store-title">
-    <h2 id="store-title" data-i18n="stTitle">Sortis sur le Play Store</h2>
-    <p data-i18n="stText">Ces jeux sont passés par le labo. Ils l'ont quitté pour vivre sur Android.</p>
-    <ul>
-      <li><b>Pico-Clinic</b><a class="gp" href="https://play.google.com/store/apps/details?id=com.keismey.picoclinic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg><span data-i18n="stGet">Voir sur Google Play</span></a></li>
-      <li><b>Oxyblox</b><a class="gp" href="https://play.google.com/store/apps/details?id=com.keismey.oxyblox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg><span data-i18n="stGet">Voir sur Google Play</span></a></li>
-      <li><b>Lanterval</b><a class="gp" href="https://play.google.com/store/apps/details?id=com.keismey.lanterval" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg><span data-i18n="stGet">Voir sur Google Play</span></a></li>
-    </ul>
+  <section class="view" id="infos" data-i18n-aria="vInfos" aria-label="Infos légales">
+    <h1 data-i18n="h1Infos">Infos légales</h1>
+    <div class="docs" id="docs"></div>
+    <div id="pane" tabindex="0"></div>
+    <div class="tools">
+      <div class="seg" role="group" data-i18n-aria="lang" aria-label="Langue"><button type="button" data-lang="fr" lang="fr">Français</button><button type="button" data-lang="en" lang="en">English</button></div>
+      <button type="button" class="btn o" id="install" data-i18n="install" hidden>Installer</button>
+      <p id="ios-hint" data-i18n="ios" hidden></p>
+      <p data-i18n="privacy">Mesure d'audience anonyme (Cloudflare), sans cookie.</p>
+    </div>
   </section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="chip" id="chip" hidden></div>
 
-  <section class="account" id="account" aria-labelledby="acc-title" hidden>
-    <h2 id="acc-title" data-i18n="accTitle">Tes parties sur tous tes appareils</h2>
+<nav class="nav" data-i18n-aria="nav" aria-label="Navigation principale">
+  <button type="button" data-go="jeux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5.500c0 3-1 5.500-3 5.500-1.700 0-2.200-2.500-4-2.500H9C7.200 15.500 6.700 18 5 18c-2 0-3-2.500-3-5.500A5 5 0 0 1 7 7zM7.500 10v3M6 11.500h3M15.500 11.500h.1M18 10.500h.1"/></svg><span data-i18n="nJeux">Jeux</span></button>
+  <button type="button" data-go="labo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6M10 3v6.500L4.800 18a2 2 0 0 0 1.700 3h11a2 2 0 0 0 1.700-3L14 9.500V3M7.500 15h9"/></svg><span data-i18n="nLabo">Labo</span></button>
+  <button type="button" data-go="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.300 6.700L21 12l-6.700 2.300L12 21l-2.300-6.700L3 12l6.700-2.300z"/></svg><span data-i18n="nStudio">Studio</span></button>
+  <button type="button" data-go="infos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM9.500 12h5M9.500 16h5"/></svg><span data-i18n="nInfos">Infos</span></button>
+</nav>
+
+<!-- fiche d'un jeu ou page légale (contenu écrit par site.js) -->
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<!-- compte : synchro des sauvegardes -->
+<dialog class="auto" id="account" aria-labelledby="acc-title">
+  <div class="hd"><h2 id="acc-title" data-i18n="accTitle">Tes parties sur tous tes appareils</h2><button type="button" class="rnd" data-x data-i18n-aria="fmClose" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="bd">
     <div id="acc-out" class="part">
       <p data-i18n="accText">Connecte-toi pour retrouver tes parties sur ton téléphone, ton ordinateur, ou après avoir vidé ton navigateur. Le compte sert uniquement à ça : on ne garde ni ton nom, ni ton e-mail.</p>
-      <p class="warn" data-i18n="accWarn">Les parties de cet appareil seront ajoutées à ton compte. Si tu joues déjà sur un autre appareil, tu choisiras, jeu par jeu, quelle partie garder.</p>
+      <p class="note" data-i18n="accWarn">Les parties de cet appareil seront ajoutées à ton compte. Si tu joues déjà sur un autre appareil, tu choisiras, jeu par jeu, quelle partie garder.</p>
       <div class="gbtn-w" id="g-wrap"><div class="gbtn" id="g-btn"></div></div>
       <p class="msg" id="acc-err" role="alert" hidden></p>
     </div>
@@ -423,975 +93,64 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--parch);outline-offs
       <p><span class="status" id="acc-status"></span><br><span data-i18n="accAuto">Tes parties se synchronisent toutes seules quand tu joues.</span></p>
       <div class="conf" id="acc-conf" hidden>
         <span id="acc-conf-txt"></span>
-        <button type="button" class="btn solid" id="acc-choose" data-i18n="accChoose">Choisir</button>
+        <button type="button" class="btn" id="acc-choose" data-i18n="accChoose">Choisir</button>
       </div>
       <div class="row">
-        <button type="button" class="btn ghost" id="acc-sync" data-i18n="accSync">Synchroniser maintenant</button>
-        <button type="button" class="btn ghost" id="acc-out-btn" data-i18n="accLogout">Se déconnecter</button>
+        <button type="button" class="btn o" id="acc-sync" data-i18n="accSync">Synchroniser maintenant</button>
+        <button type="button" class="btn o" id="acc-out-btn" data-i18n="accLogout">Se déconnecter</button>
       </div>
-      <button type="button" class="del" id="acc-del" data-i18n="accDelete">Supprimer mon compte et mes sauvegardes en ligne</button>
+      <button type="button" class="link" id="acc-del" data-i18n="accDelete">Supprimer mon compte et mes sauvegardes en ligne</button>
     </div>
-    <small><a href="confidentialite.html" id="acc-privacy" data-i18n="accPrivacy">Confidentialité</a></small>
-  </section>
+    <a class="link" href="confidentialite.html" id="acc-privacy" data-i18n="accPrivacy">Confidentialité</a>
+  </div>
+</dialog>
 
-  <section class="support" aria-labelledby="support-title">
-    <h2 id="support-title" data-i18n="supTitle">Soutenir le labo</h2>
-    <p data-i18n="supText">Le labo reste gratuit et sans pub. Si tu veux aider à faire sortir plus de jeux, c'est ici.</p>
-    <a class="kofi" href="https://ko-fi.com/keismey" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" fill="currentColor"/><path d="M16 9.5h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3.5c0 1 1 1 1 2M11.5 3.5c0 1 1 1 1 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span data-i18n="supBtn">Soutenir sur Ko-fi</span>
-    </a>
-    <small data-i18n="supAi">Jeux imaginés et testés par moi, réalisés avec l'aide de l'IA.</small>
-  </section>
-
-  <section class="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title" data-i18n="ctTitle">Un avis, un bug, une idée&nbsp;?</h2>
-    <p data-i18n="ctText">Je lis tous les messages. Ton avis compte vraiment : c'est lui qui décide quels jeux partent sur le Play Store.</p>
-    <div class="row">
-      <button type="button" class="btn solid" id="open-form">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-        <span data-i18n="ctBtn">Écrire au studio</span>
-      </button>
-      <a class="btn ghost" href="https://x.com/KeismeyStudio" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        <span data-i18n="ctX">Suivre sur X</span>
-      </a>
-      <a class="btn ghost" href="https://www.threads.com/@keismeystudio" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>
-        <span data-i18n="ctThreads">Suivre sur Threads</span>
-      </a>
+<dialog class="auto" id="form-dlg" aria-labelledby="form-title">
+  <div class="hd"><h2 id="form-title" data-i18n="fmTitle">Écrire au studio</h2><button type="button" class="rnd" data-x data-i18n-aria="fmClose" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="bd"><form id="contact-form" novalidate>
+    <div class="part" id="fm-fields" style="justify-items:stretch">
+      <label><span data-i18n="fmType">Type de message</span>
+        <select name="type" id="fm-type" required>
+        <option value="Retour d'expérience" data-i18n="tFeedback">Retour d'expérience</option>
+        <option value="Bug" data-i18n="tBug">Bug</option>
+        <option value="Demande d'ajout" data-i18n="tRequest">Demande d'ajout</option>
+        <option value="Idée de jeu" data-i18n="tIdea">Idée de jeu</option>
+        <option value="Autre" data-i18n="tOther">Autre</option>
+        </select>
+      </label>
+      <label><span data-i18n="fmSubject">Titre</span><input name="titre" id="fm-subject" maxlength="120" required autocomplete="off"></label>
+      <label><span data-i18n="fmBody">Message</span><textarea name="message" id="fm-body" rows="4" maxlength="4000" required></textarea></label>
+      <label class="hp" aria-hidden="true">Ne pas remplir <input name="_honey" tabindex="-1" autocomplete="off"></label>
+      <p class="msg" id="fm-msg" role="alert" hidden></p>
+      <p class="note" data-i18n="fmNote"></p>
+      <button type="submit" class="btn" id="fm-send"><span data-i18n="fmSend">Envoyer</span></button>
     </div>
-  </section>
-
-  <dialog class="form" id="form-dlg" aria-labelledby="form-title">
-    <form class="in" id="contact-form" novalidate>
-      <div class="top">
-        <h2 id="form-title" data-i18n="fmTitle">Écrire au studio</h2>
-        <button type="button" class="x" id="close-form" data-i18n-aria="fmClose" aria-label="Fermer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="fields" id="fm-fields">
-        <label><span data-i18n="fmSubject">Titre</span>
-          <input name="titre" id="fm-subject" maxlength="120" required autocomplete="off">
-        </label>
-        <label><span data-i18n="fmType">Type de message</span>
-          <select name="type" id="fm-type" required>
-            <option value="Retour d'expérience" data-i18n="tFeedback">Retour d'expérience</option>
-            <option value="Bug" data-i18n="tBug">Bug</option>
-            <option value="Demande d'ajout" data-i18n="tRequest">Demande d'ajout</option>
-            <option value="Idée de jeu" data-i18n="tIdea">Idée de jeu</option>
-            <option value="Autre" data-i18n="tOther">Autre</option>
-          </select>
-        </label>
-        <label><span data-i18n="fmBody">Message</span>
-          <textarea name="message" id="fm-body" maxlength="4000" required></textarea>
-        </label>
-        <label class="hp" aria-hidden="true">Ne pas remplir <input name="_honey" tabindex="-1" autocomplete="off"></label>
-        <p class="msg" id="fm-msg" role="alert" hidden></p>
-        <p class="note" data-i18n="fmNote">Pour un bug, précise le jeu et ce que tu faisais. Le type de navigateur est joint automatiquement.</p>
-        <button type="submit" class="btn solid" id="fm-send"><span data-i18n="fmSend">Envoyer</span></button>
-      </div>
-      <div class="done" id="fm-done" hidden>
-        <p data-i18n="fmThanks">Message envoyé, merci&nbsp;! Je le lis dès que possible.</p>
-        <button type="button" class="btn solid" id="fm-ok" data-i18n="fmOk">Fermer</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog class="form sync" id="sync-dlg" aria-labelledby="sync-title">
-    <div class="in">
-      <div class="top">
-        <h2 id="sync-title" data-i18n="syTitle">Quelle partie garder ?</h2>
-        <button type="button" class="x" id="sync-x" data-i18n-aria="fmClose" aria-label="Fermer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <p class="note" data-i18n="syText">Ces jeux ont une partie différente sur cet appareil et sur ton compte. Pour chacun, choisis celle à garder : l'autre sera remplacée.</p>
-      <div id="sync-list"></div>
-      <p class="note" data-i18n="syLater">Tu peux aussi décider plus tard : rien n'est remplacé tant que tu n'as pas choisi.</p>
+    <div class="part" id="fm-done" hidden>
+      <p data-i18n="fmThanks"></p>
+      <button type="button" class="btn" id="fm-ok" data-i18n="fmOk">Fermer</button>
     </div>
-  </dialog>
+  </form></div>
+</dialog>
 
-  <dialog class="form" id="ask-dlg" aria-labelledby="ask-title">
-    <div class="in">
-      <h2 id="ask-title" style="margin:0;font:700 1.375rem/1.2 var(--serif)"></h2>
-      <p class="note" id="ask-text" style="font-size:.9375rem"></p>
-      <div class="row" style="display:flex;flex-wrap:wrap;gap:10px">
-        <button type="button" class="btn solid" id="ask-yes"></button>
-        <button type="button" class="btn ghost" id="ask-no" data-i18n="cancel">Annuler</button>
-      </div>
-    </div>
-  </dialog>
+<dialog class="auto" id="sync-dlg" aria-labelledby="sync-title">
+  <div class="hd"><h2 id="sync-title" data-i18n="syTitle">Quelle partie garder ?</h2><button type="button" class="rnd" data-x data-i18n-aria="fmClose" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="bd"><p class="note" data-i18n="syText"></p><div id="sync-list"></div><p class="note" data-i18n="syLater"></p></div>
+</dialog>
 
+<dialog class="auto" id="ask-dlg" aria-labelledby="ask-title">
+  <div class="hd"><h2 id="ask-title"></h2></div>
+  <div class="bd"><p id="ask-text"></p><div class="row"><button type="button" class="btn" id="ask-yes"></button><button type="button" class="btn o" id="ask-no" data-i18n="cancel">Annuler</button></div></div>
+</dialog>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" popover="manual"></div>
 
-  <footer>
-    <p class="ios" id="ios-hint" data-i18n="ios" hidden>Sur iPhone : touche Partager puis « Sur l'écran d'accueil » pour installer le hub.</p>
-    <p data-i18n="foot">Les jeux s'ouvrent dans le hub. Dans un jeu, le bouton retour revient au menu précédent ; depuis l'écran titre, il te ramène ici.</p>
-    <p><span data-i18n="privacy">Mesure d'audience anonyme (Cloudflare), sans cookie.</span> <a href="confidentialite.html" id="foot-privacy" data-i18n="accPrivacy">Confidentialité</a></p>
-  </footer>
-</div>
+<noscript><p style="position:fixed;inset:auto 0 80px;padding:20px;text-align:center">Ce site a besoin de JavaScript. Les jeux sont aussi sur <a href="https://play.google.com/store/apps/developer?id=Keismey+Studio" style="text-decoration:underline">Google Play</a>.</p></noscript>
 
 <script src="ks-studio.js"></script>
 <script src="games.js"></script>
 <script src="vignettes.js"></script>
-<script>
-(() => {
-  const STORE = 'keismey-hub';
-  const OWNER = 'Keismey';
-  const $ = s => document.querySelector(s);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const val = v => typeof v === 'function' ? v() : v;
-  // vignettes du hub (vignettes.js, faites par outils/vignettes.py) : plus légères, couvertures déjà recadrées en 16/10
-  const thumb = src => (window.VIGNETTES && window.VIGNETTES[src]) || '';
-
-  const load = () => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } };
-  const save = d => { try { localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) {} };
-  let hub = load();
-  hub.launched = hub.launched || {};
-
-  const games = (window.GAMES || []).slice();
-
-  /* ---------- langue ---------- */
-  var bellReady = false, accReady = false;
-  const STR = {
-    fr: {
-      home: 'Keismey Studio, accueil', lang: 'Langue', install: 'Installer',
-      siteTitle: 'Joue avant tout le monde. Ton avis décide de la suite.', introLabel: 'Présentation du labo',
-      s1Title: 'À quoi on joue\u00a0?',
-      s1Text: "Pêche de nuit, chasse aux monstres, arène de gladiateurs, forge, taverne… Choisis selon ton humeur. Tes favoris restent en haut et ta progression t'attend sur chaque carte.",
-      s2Title: 'Comment ça marche\u00a0?',
-      s2Text: "Chaque jeu sort d'abord ici, en test, gratuit et sans pub. Tu joues, tu votes et tu me dis ce qui coince. Ceux que vous préférez partent sur le Play Store. Derrière le labo, un studio d'une seule personne, aidé par l'IA.",
-      newsTitle: 'Quoi de neuf\u00a0?', newsGo: 'Voir',
-      tipTitle: 'Dans ta poche',
-      tipText: "Installe le hub sur ton écran d'accueil\u00a0: la plupart des jeux se lancent même sans réseau, et tes parties restent sur ton appareil.",
-      slideN: (i, n) => 'Texte ' + i + ' sur ' + n,
-      view: 'Affichage des jeux', big: 'Grand', list: 'Liste',
-      ios: "Sur iPhone : touche Partager puis « Sur l'écran d'accueil » pour installer le hub.",
-      foot: "Les jeux s'ouvrent dans le hub. Dans un jeu, le bouton retour revient au menu précédent ; depuis l'écran titre, il te ramène ici.",
-      privacy: "Mesure d'audience anonyme (Cloudflare), sans cookie.",
-      stTitle: 'Sortis sur le Play Store', stText: "Ces jeux sont passés par le labo. Ils l'ont quitté pour vivre sur Android.", stSoon: 'Bientôt', stGet: 'Voir sur Google Play',
-      supTitle: 'Soutenir le labo', supBtn: 'Soutenir sur Ko-fi',
-      favFilter: 'Favoris', favAdd: n => 'Ajouter ' + n + ' aux favoris', favRemove: n => 'Retirer ' + n + ' des favoris',
-      favEmpty: "Aucun favori pour l'instant. Touche l'étoile d'un jeu pour le retrouver ici, toujours en haut de la liste.",
-      bellOff: 'Me prévenir', bellOn: 'Alertes activées', bellWord: 'Alertes', accWord: 'Compte',
-      bellTitleOff: 'Recevoir une notification pour les nouveaux jeux et les grosses mises à jour',
-      bellTitleOn: 'Alertes activées : touche pour les couper',
-      notifOnBg: "C'est noté : tu seras prévenu des nouveaux jeux et des grosses mises à jour.",
-      notifOnOpen: "C'est noté. Installe le hub pour être prévenu même quand il est fermé ; sinon, les alertes arrivent à l'ouverture du hub.",
-      notifOff: 'Alertes coupées.',
-      notifBlocked: 'Les notifications sont bloquées pour ce site. Autorise-les dans les réglages du navigateur, puis réessaie.',
-      supText: "Le labo reste gratuit et sans pub. Si tu veux aider à faire sortir plus de jeux, c'est ici.",
-      supAi: "Jeux imaginés et testés par moi, réalisés avec l'aide de l'IA.",
-      voteQ: 'Mérite le Play Store\u00a0?', voteUp: 'Oui, il mérite le Play Store', voteDown: 'Pas encore', voteAvis: 'Donner mon avis',
-      voteErr: "Le vote n'est pas passé. Vérifie ta connexion et réessaie.",
-      ctTitle: 'Un avis, un bug, une idée ?', ctText: "Je lis tous les messages. Ton avis compte vraiment : c'est lui qui décide quels jeux partent sur le Play Store.",
-      ctBtn: 'Écrire au studio', ctX: 'Suivre sur X', ctThreads: 'Suivre sur Threads',
-      fmTitle: 'Écrire au studio', fmClose: 'Fermer', fmType: 'Type de message', fmSubject: 'Titre', fmBody: 'Message',
-      tFeedback: "Retour d'expérience", tBug: 'Bug', tRequest: "Demande d'ajout", tIdea: 'Idée de jeu', tOther: 'Autre',
-      fmNote: 'Pour un bug, précise le jeu et ce que tu faisais. Le type de navigateur est joint automatiquement.',
-      fmSend: 'Envoyer', fmSending: 'Envoi…', fmThanks: 'Message envoyé, merci ! Je le lis dès que possible.', fmOk: 'Fermer',
-      fmMissing: 'Il manque le titre ou le message.',
-      fmError: "L'envoi n'a pas marché. Vérifie ta connexion et réessaie dans un moment.",
-      games: n => n + (n > 1 ? ' jeux' : ' jeu'),
-      play: 'Jouer', resume: 'Reprendre', inProgress: 'Partie en cours', noSave: 'Pas encore de partie',
-      fresh: 'Nouvelle version', updated: 'Mis à jour ', frOnly: '', sep: ' : ',
-      today: "aujourd'hui", yesterday: 'hier', daysAgo: n => 'il y a ' + n + ' jours', on: d => 'le ' + d, locale: 'fr-FR',
-      accTitle: 'Tes parties sur tous tes appareils',
-      accBtnOff: 'Tes parties sur tous tes appareils : se connecter', accBtnOn: 'Compte connecté : tes parties sont synchronisées',
-      accBtnConf: 'Compte : une partie attend ton choix',
-      accText: "Connecte-toi pour retrouver tes parties sur ton téléphone, ton ordinateur, ou après avoir vidé ton navigateur. Le compte sert uniquement à ça : on ne garde ni ton nom, ni ton e-mail.",
-      accWarn: "Les parties de cet appareil seront ajoutées à ton compte. Si tu joues déjà sur un autre appareil, tu choisiras, jeu par jeu, quelle partie garder.",
-      accAuto: 'Tes parties se synchronisent toutes seules quand tu joues.',
-      accOn: 'Compte connecté', accSynced: w => 'Compte connecté · synchronisé ' + w, accNow: "à l'instant", accMin: n => 'il y a ' + n + ' min',
-      accAt: d => 'le ' + d, accSyncing: 'Synchronisation…',
-      accConf: n => n > 1 ? n + ' jeux ont une partie différente ici et sur ton compte.' : 'Un jeu a une partie différente ici et sur ton compte.',
-      accChoose: 'Choisir', accSync: 'Synchroniser maintenant', accLogout: 'Se déconnecter',
-      accDelete: 'Supprimer mon compte et mes sauvegardes en ligne', accPrivacy: 'Confidentialité',
-      accFirst: 'Tes parties sont maintenant sauvegardées sur ton compte.',
-      accGot: 'Parties récupérées depuis ton compte.', accDone: 'Tout est à jour.',
-      accLoginErr: "La connexion n'a pas marché. Vérifie ta connexion à Internet et réessaie.",
-      accSyncErr: "Synchronisation impossible pour l'instant. Tes parties restent sur cet appareil, on réessaiera.",
-      accBye: 'Déconnecté. Tes parties restent sur cet appareil.',
-      accDelTitle: 'Supprimer ton compte ?',
-      accDelText: "Tes sauvegardes en ligne seront effacées définitivement. Les parties de cet appareil restent, mais tes appareils ne seront plus synchronisés.",
-      accDelYes: 'Supprimer', accDeleted: 'Compte supprimé. Tes parties restent sur cet appareil.', cancel: 'Annuler',
-      syTitle: 'Quelle partie garder ?',
-      syText: "Ces jeux ont une partie différente sur cet appareil et sur ton compte. Pour chacun, choisis celle à garder : l'autre sera remplacée.",
-      syLater: "Tu peux aussi décider plus tard : rien n'est remplacé tant que tu n'as pas choisi.",
-      syHere: 'Sur cet appareil', syOnline: 'Sur ton compte', syKeep: 'Garder celle-ci', syMod: d => 'Modifiée ' + d,
-      syAllDone: "C'est réglé : tes appareils ont maintenant les mêmes parties."
-    },
-    en: {
-      home: 'Keismey Studio, home', lang: 'Language', install: 'Install',
-      siteTitle: 'Play before anyone else. Your feedback decides what\'s next.', introLabel: 'About the lab',
-      s1Title: 'What are we playing?',
-      s1Text: 'Night fishing, monster hunting, a gladiator arena, a forge, a tavern… Pick by mood. Your favorites stay on top and your progress waits on every card.',
-      s2Title: 'How does it work?',
-      s2Text: 'Every game comes out here first, in testing, free and ad-free. You play, you vote and you tell me what feels off. The ones you like best move on to the Play Store. Behind the lab: a one-person studio, helped by AI.',
-      newsTitle: "What's new?", newsGo: 'See',
-      tipTitle: 'In your pocket',
-      tipText: 'Add the hub to your home screen: most games start even without a connection, and your saves stay on your device.',
-      slideN: (i, n) => 'Text ' + i + ' of ' + n,
-      view: 'Game layout', big: 'Large', list: 'List',
-      ios: 'On iPhone: tap Share, then “Add to Home Screen” to install the hub.',
-      foot: "Games open inside the hub. In a game, the back button returns to the previous menu; from the title screen, it brings you back here.",
-      privacy: 'Anonymous visit statistics (Cloudflare), no cookies.',
-      stTitle: 'Out on the Play Store', stText: 'These games went through the lab. They left it to live on Android.', stSoon: 'Coming soon', stGet: 'Get it on Google Play',
-      supTitle: 'Support the lab', supBtn: 'Support me on Ko-fi',
-      favFilter: 'Favorites', favAdd: n => 'Add ' + n + ' to favorites', favRemove: n => 'Remove ' + n + ' from favorites',
-      favEmpty: 'No favorites yet. Tap the star on a game to keep it here, always at the top of the list.',
-      bellOff: 'Notify me', bellOn: 'Alerts on', bellWord: 'Alerts', accWord: 'Account',
-      bellTitleOff: 'Get a notification for new games and big updates',
-      bellTitleOn: 'Alerts on: tap to turn them off',
-      notifOnBg: "Done: you'll be notified about new games and big updates.",
-      notifOnOpen: 'Done. Install the hub to be notified even when it is closed; otherwise alerts show up when you open the hub.',
-      notifOff: 'Alerts turned off.',
-      notifBlocked: 'Notifications are blocked for this site. Allow them in your browser settings, then try again.',
-      supText: 'The lab stays free and ad-free. If you want to help more games make it out, this is the place.',
-      supAi: 'Games designed and tested by me, built with the help of AI.',
-      voteQ: 'Ready for the Play Store?', voteUp: 'Yes, it deserves the Play Store', voteDown: 'Not yet', voteAvis: 'Give feedback',
-      voteErr: "Your vote didn't go through. Check your connection and try again.",
-      ctTitle: 'Feedback, a bug, an idea?', ctText: 'I read every message. Your feedback really counts: it decides which games move on to the Play Store.',
-      ctBtn: 'Write to the studio', ctX: 'Follow on X', ctThreads: 'Follow on Threads',
-      fmTitle: 'Write to the studio', fmClose: 'Close', fmType: 'Message type', fmSubject: 'Title', fmBody: 'Message',
-      tFeedback: 'Feedback', tBug: 'Bug', tRequest: 'Feature request', tIdea: 'Game idea', tOther: 'Other',
-      fmNote: 'For a bug, tell me which game and what you were doing. Your browser type is attached automatically.',
-      fmSend: 'Send', fmSending: 'Sending…', fmThanks: 'Message sent, thank you! I will read it as soon as I can.', fmOk: 'Close',
-      fmMissing: 'The title or the message is missing.',
-      fmError: "Sending didn't work. Check your connection and try again in a moment.",
-      games: n => n + (n === 1 ? ' game' : ' games'),
-      play: 'Play', resume: 'Resume', inProgress: 'Game in progress', noSave: 'No save yet',
-      fresh: 'New version', updated: 'Updated ', frOnly: 'In French only for now.', sep: ': ',
-      today: 'today', yesterday: 'yesterday', daysAgo: n => n + ' days ago', on: d => 'on ' + d, locale: 'en-GB',
-      accTitle: 'Your games on every device',
-      accBtnOff: 'Your games on every device: sign in', accBtnOn: 'Signed in: your games are synced',
-      accBtnConf: 'Account: a game is waiting for your choice',
-      accText: "Sign in to get your games back on your phone, your computer, or after clearing your browser. That's all the account is for: we keep neither your name nor your email.",
-      accWarn: "The games on this device will be added to your account. If you already play on another device, you'll choose, game by game, which one to keep.",
-      accAuto: 'Your games sync on their own while you play.',
-      accOn: 'Signed in', accSynced: w => 'Signed in · synced ' + w, accNow: 'just now', accMin: n => n + ' min ago',
-      accAt: d => 'on ' + d, accSyncing: 'Syncing…',
-      accConf: n => n > 1 ? n + ' games have a different save here and on your account.' : 'One game has a different save here and on your account.',
-      accChoose: 'Choose', accSync: 'Sync now', accLogout: 'Sign out',
-      accDelete: 'Delete my account and my online saves', accPrivacy: 'Privacy',
-      accFirst: 'Your games are now saved to your account.',
-      accGot: 'Games restored from your account.', accDone: 'Everything is up to date.',
-      accLoginErr: "Signing in didn't work. Check your Internet connection and try again.",
-      accSyncErr: "Can't sync right now. Your games stay on this device; we'll try again.",
-      accBye: 'Signed out. Your games stay on this device.',
-      accDelTitle: 'Delete your account?',
-      accDelText: 'Your online saves will be erased for good. The games on this device stay, but your devices will no longer be synced.',
-      accDelYes: 'Delete', accDeleted: 'Account deleted. Your games stay on this device.', cancel: 'Cancel',
-      syTitle: 'Which game do you keep?',
-      syText: 'These games have a different save on this device and on your account. For each one, pick the one to keep: the other will be replaced.',
-      syLater: 'You can also decide later: nothing is replaced until you choose.',
-      syHere: 'On this device', syOnline: 'On your account', syKeep: 'Keep this one', syMod: d => 'Changed ' + d,
-      syAllDone: 'All set: your devices now have the same games.'
-    }
-  };
-  // Langue : ?lang=fr|en dans l'adresse, sinon le choix déjà fait sur le bouton FR/EN,
-  // sinon celle du navigateur (français si c'est sa première langue, anglais pour les autres).
-  // Seul un clic sur FR/EN est mémorisé : la détection automatique ne fige rien.
-  const askedLang = (() => { try { const q = new URLSearchParams(location.search).get('lang'); return q === 'fr' || q === 'en' ? q : null; } catch (e) { return null; } })();
-  const browserLang = (() => { const l = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr'; return /^fr/i.test(l) ? 'fr' : 'en'; })();
-  let lang = askedLang || (hub.lang === 'fr' || hub.lang === 'en' ? hub.lang : browserLang);
-  const T = () => STR[lang];
-  function applyLang() {
-    const t = T();
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
-    document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t[el.dataset.i18nAria]));
-    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    $('#count').textContent = t.games(games.length);
-    if (bellReady) paintBell();
-    if (accReady) paintAccount(true);
-    document.querySelectorAll('#acc-privacy,#foot-privacy').forEach(a => { a.href = 'confidentialite.html' + (lang === 'en' ? '?lang=en' : ''); });
-    renderIntro();
-  }
-  /* ---------- présentation qui défile ---------- */
-  // Textes 1 et 2 : fixes. Texte 3 : la dernière annonce de announcements.json si elle a moins de 45 jours,
-  // sinon un conseil d'installation. Défilement automatique doux, qui s'arrête dès que la personne y touche.
-  var news = null, introIdx = 0, introTouched = false, introBound = false, introTimer = null;
-  const reduceMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  function renderIntro(keep) {
-    const box = document.getElementById('slides'), dotsBox = document.getElementById('dots');
-    if (!box || !dotsBox) return;
-    const t = T();
-    const slides = [
-      '<h2>' + t.s1Title + '</h2><p>' + esc(t.s1Text) + '</p>',
-      '<h2>' + t.s2Title + '</h2><p>' + esc(t.s2Text) + '</p>'
-    ];
-    const m = news && (news[lang] || news.fr || news.en);
-    if (m && (m.title || m.body)) {
-      const when = news.date ? new Date(news.date + 'T12:00:00') : null;
-      const link = news.url && news.url !== '/' ? '<a class="go" href="' + esc(news.url) + '">' + t.newsGo + ' →</a>' : '';
-      slides.push('<h2>' + t.newsTitle + '</h2><p><b>' + esc(m.title || '') + '</b>' + (m.title && m.body ? '. ' : '') + esc(m.body || '') + link + '</p>' +
-        (when && !isNaN(when) ? '<time datetime="' + esc(news.date) + '">' + esc(when.toLocaleDateString(t.locale, { day: 'numeric', month: 'long' })) + '</time>' : ''));
-    } else {
-      slides.push('<h2>' + t.tipTitle + '</h2><p>' + esc(t.tipText) + '</p>');
-    }
-    box.innerHTML = slides.map((h, i) => '<article class="slide" id="slide-' + i + '" role="group" aria-roledescription="slide" aria-label="' + esc(t.slideN(i + 1, slides.length)) + '">' + h + '</article>').join('');
-    dotsBox.innerHTML = slides.map((_, i) => '<button type="button" data-i="' + i + '" aria-label="' + esc(t.slideN(i + 1, slides.length)) + '"></button>').join('');
-    if (!keep) introIdx = 0;
-    introIdx = Math.min(introIdx, box.children.length - 1);
-    box.scrollLeft = box.children[introIdx].offsetLeft; paintDots();
-    if (!introBound) bindIntro();
-  }
-  function paintDots() {
-    document.querySelectorAll('#dots button').forEach((b, i) => b.setAttribute('aria-current', String(i === introIdx)));
-  }
-  function goSlide(i) {
-    const box = document.getElementById('slides'), el = box && box.children[i];
-    if (!el) return;
-    box.scrollTo({ left: el.offsetLeft, behavior: reduceMotion() ? 'auto' : 'smooth' });
-  }
-  function bindIntro() {
-    introBound = true;
-    const box = document.getElementById('slides'), dotsBox = document.getElementById('dots'), root = document.getElementById('intro');
-    let raf = 0;
-    box.addEventListener('scroll', () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const first = box.children[0], second = box.children[1];
-        const step = first && second ? second.offsetLeft - first.offsetLeft : box.clientWidth;
-        const i = Math.max(0, Math.min(box.children.length - 1, Math.round(box.scrollLeft / (step || 1))));
-        if (i !== introIdx) { introIdx = i; paintDots(); }
-      });
-    }, { passive: true });
-    dotsBox.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { introTouched = true; goSlide(+b.dataset.i); } });
-    ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach(ev => root.addEventListener(ev, () => { introTouched = true; }, { passive: true }));
-    if (!reduceMotion()) {
-      introTimer = setInterval(() => {
-        if (introTouched || document.hidden) return;
-        const r = root.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;       // hors de l'écran : on ne fait rien défiler
-        goSlide((introIdx + 1) % box.children.length);
-      }, 8000);
-    }
-  }
-  // Deux sources : announcements.json (notifie les personnes qui ont activé les alertes) et news.json
-  // (affichée ici seulement, sans notification). Même format ; la plus récente des deux gagne.
-  Promise.all(['/announcements.json', '/news.json'].map(u =>
-    fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => []))
-  ).then(lists => {
-    const now = Date.now(), ids = new Set();
-    const ok = [].concat(...lists.map(l => Array.isArray(l) ? l : []))
-      .filter(n => n && (n.fr || n.en) && n.date && now - new Date(n.date + 'T12:00:00') < 45 * 864e5)
-      .filter(n => { if (!n.id) return true; if (ids.has(n.id)) return false; ids.add(n.id); return true; });
-    ok.sort((a, b) => String(a.date).localeCompare(String(b.date)));   // à date égale, la dernière de la liste reste la plus récente
-    news = ok.length ? ok[ok.length - 1] : null;
-    if (news) renderIntro(true);
-  }).catch(() => {});
-  applyLang();
-  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.lang === lang) return;
-    lang = b.dataset.lang;
-    hub = load(); hub.launched = hub.launched || {}; hub.lang = lang; save(hub);
-    applyLang(); render();
-    if (notifOn) updateState({ lang });
-  }));
-
-  /* ---------- dates de mise à jour (GitHub) ---------- */
-  function ago(iso) {
-    const d = new Date(iso), now = new Date();
-    const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate());
-    const n = Math.round((day(now) - day(d)) / 864e5);
-    const t = T();
-    if (n <= 0) return t.today;
-    if (n === 1) return t.yesterday;
-    if (n < 30) return t.daysAgo(n);
-    return t.on(d.toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric' }));
-  }
-  async function pushes() {
-    const c = hub.gh;
-    if (c && Date.now() - c.at < 20 * 60e3) return c.map;
-    try {
-      const r = await fetch('https://api.github.com/users/' + OWNER + '/repos?per_page=100', { headers: { Accept: 'application/vnd.github+json' } });
-      if (!r.ok) throw 0;
-      const map = {};
-      for (const x of await r.json()) map[x.name.toLowerCase()] = x.pushed_at;
-      hub.gh = { at: Date.now(), map }; save(hub);
-      return map;
-    } catch (e) { return c ? c.map : null; }
-  }
-
-  /* ---------- rendu ---------- */
-  const starIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-  const playIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
-
-  /* ---------- vote du labo « mérite le Play Store ? » : une voix par appareil, sans compte ---------- */
-  const VOTE_API = 'https://ks-sync.keismeystudio.workers.dev/v1/';
-  let votes = null;   // { counts: { jeu: { up, down } }, mine: { jeu: 1 | -1 } } une fois chargé
-  const voterId = (() => {
-    try {
-      let v = localStorage.getItem('ks-voter');
-      if (!/^[a-f0-9]{32}$/.test(v || '')) {
-        v = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
-        localStorage.setItem('ks-voter', v);
-      }
-      return v;
-    } catch (e) { return null; }
-  })();
-  function votePost(jeu, v) {
-    const body = jeu ? { voter: voterId, jeu, v } : { voter: voterId };
-    return fetch(VOTE_API + (jeu ? 'vote' : 'vote/list'), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body), credentials: 'omit' })
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(j => {
-        const counts = {}, mine = {};
-        (j.counts || []).forEach(c => { counts[c.jeu] = { up: c.up || 0, down: c.down || 0 }; });
-        (j.mine || []).forEach(c => { mine[c.jeu] = c.v; });
-        votes = { counts, mine };
-      });
-  }
-  function voteHtml(g, t, name) {
-    if (!voterId) return '';
-    const c = (votes && votes.counts[g.id]) || { up: 0, down: 0 }, my = votes && votes.mine[g.id];
-    const avis = '<button type="button" class="avis" data-avis="' + esc(name) + '">' + t.voteAvis + '</button></div>';
-    if (!votes) return '<div class="vote">' + avis;   // serveur injoignable : seulement le lien d'avis
-    return '<div class="vote" role="group" aria-label="' + esc(t.voteQ + t.sep + name) + '"><span class="q" aria-hidden="true">' + t.voteQ + '</span>' +
-      '<button type="button" class="vb" data-vote="' + esc(g.id) + '" data-v="1" aria-pressed="' + (my === 1) + '" aria-label="' + esc(t.voteUp) + '"><span aria-hidden="true">👍</span><span>' + c.up + '</span></button>' +
-      '<button type="button" class="vb" data-vote="' + esc(g.id) + '" data-v="-1" aria-pressed="' + (my === -1) + '" aria-label="' + esc(t.voteDown) + '"><span aria-hidden="true">👎</span><span>' + c.down + '</span></button>' +
-      avis;
-  }
-
-  function card(g, pushedAt) {
-    const t = T();
-    const L = (lang === 'en' && g.en) || {};
-    const pick = k => (L[k] !== undefined ? L[k] : g[k]);
-    let state = null;
-    try { state = g.progress ? g.progress(lang) : null; } catch (e) { state = null; }
-    const last = hub.launched[g.id];
-    const fresh = pushedAt && last && new Date(pushedAt).getTime() > last;
-    const cta = state ? t.resume : t.play;
-    const path = pick('path');
-    const icon = g.icon || (g.path.split('?')[0] + 'icons/icon-192.png');
-    const cover = val(g.cover), coverThumb = thumb(cover);
-    const stateHtml = state
-      ? '<li class="lead">' + t.inProgress + '</li>' + state.map(s => '<li>' + esc(s) + '</li>').join('')
-      : '';
-    const fav = !!(hub.favs && hub.favs[g.id]);
-    const starBtn = '<button type="button" class="star" data-fav="' + esc(g.id) + '" aria-pressed="' + fav + '" aria-label="' + esc((fav ? t.favRemove : t.favAdd)(pick('name'))) + '">' + starIcon + '</button>';
-    const globe = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9Z"/></svg>';
-    const extra = (pick('extra') || []).map(x => '<a class="alt" data-launch="' + esc(g.id) + '" href="' + esc(x.path) + '" aria-label="' + esc(x.label) + '" title="' + esc(x.label) + '">' + globe + '<span aria-hidden="true">' + (lang === 'fr' ? 'EN' : 'FR') + '</span></a>').join('');
-    return '<article class="game' + (state ? ' has-save' : '') + '" id="' + esc(g.id) + '" data-id="' + esc(g.id) + '" style="--g-accent:' + esc(g.accent || 'var(--ember)') + '">' +
-      '<a class="cover" data-launch="' + esc(g.id) + '" href="' + esc(path) + '" tabindex="-1" aria-hidden="true">' +
-        '<img src="' + esc(coverThumb || cover) + '" alt="" loading="lazy" decoding="async" style="object-position:' + esc(coverThumb ? 'center' : g.focus || 'center') + '">' +
-        '<img class="icon" src="' + esc(thumb(icon) || icon) + '" alt="" loading="lazy">' +
-        (fresh ? '<span class="badge" title="' + t.fresh + '">' + t.fresh + '</span>' : '') +
-      '</a>' +
-      '<p class="genre">' + esc(pick('genre') || '') + '</p>' +
-      '<h2>' + esc(pick('name')).replace(/(\S+-\S+)/g, '<span class="nw">$1</span>') + '</h2>' +
-      '<p class="tagline">' + esc(pick('tagline') || '') + '</p>' +
-      (L.frOnly && t.frOnly ? '<p class="fronly">' + t.frOnly + '</p>' : '') +
-      '<ul class="state"' + (state ? '' : ' aria-hidden="true"') + '>' + stateHtml + '</ul>' +
-      '<div class="actions">' +
-        '<a class="play" data-launch="' + esc(g.id) + '" href="' + esc(path) + '" aria-label="' + esc(cta + t.sep + pick('name')) + '">' + playIcon + '<span class="lbl">' + cta + '</span></a>' + starBtn + extra +
-        (pushedAt ? '<p class="updated">' + t.updated + ago(pushedAt) + '</p>' : '') +
-      '</div>' + voteHtml(g, t, pick('name')) +
-    '</article>';
-  }
-
-  const hashGame = () => { let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {} return id && games.find(g => g.id === id); };
-  let hashDone = false;
-  function goHash(flash) {
-    const g = hashGame(), el = g && document.getElementById(g.id);
-    if (!el) return;
-    el.scrollIntoView({ block: 'start' });
-    if (flash) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
-  }
-  addEventListener('hashchange', () => { lastHtml = ''; render(); goHash(true); });
-  // la personne fait défiler : on ne la ramène plus sur le jeu du lien
-  ['wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, () => { hashDone = true; }, { passive: true, once: true }));
-
-  let map = (hub.gh && hub.gh.map) || null;
-  let lastHtml = '';
-  function render() {
-    hub = load(); hub.launched = hub.launched || {}; hub.favs = hub.favs || {};
-    const isFav = g => (hub.favs[g.id] ? 1 : 0);
-    let order = games.map((g, i) => [g, i]).sort((a, b) =>
-      (isFav(b[0]) - isFav(a[0])) ||                                         // favoris toujours en haut
-      ((hub.launched[b[0].id] || 0) - (hub.launched[a[0].id] || 0)) ||       // puis le dernier lancé
-      a[1] - b[1]).map(x => x[0]);
-    // lien vers un jeu (#abysses) : le jeu reste visible même si le filtre Favoris est actif
-    const target = hashGame();
-    if (hub.favOnly && !(target && !isFav(target))) order = order.filter(isFav);
-    $('#favfilter').setAttribute('aria-pressed', String(!!hub.favOnly));
-    const html = order.length
-      ? order.map(g => card(g, map && map[(g.repo || '').toLowerCase()])).join('')
-      : '<p class="empty">' + esc(T().favEmpty) + '</p>';
-    if (html === lastHtml) return;
-    lastHtml = html;
-    $('#games').innerHTML = html;
-    current = null;
-    watch();
-    if (!hashDone) goHash(false);     // le rendu change la hauteur des cartes : on reste sur le jeu du lien
-  }
-
-  /* ---------- la pièce prend la couleur du jeu à l'écran ---------- */
-  const meta = document.querySelector('meta[name=theme-color]');
-  const halo = $('#halo');
-  let current = null, io;
-  function setActive(id) {
-    if (id === current) return;
-    current = id;
-    const g = games.find(x => x.id === id); if (!g) return;
-    document.documentElement.style.setProperty('--bg', g.color || '#10181b');
-    document.documentElement.style.setProperty('--accent', g.accent || '#e8923a');
-    meta.setAttribute('content', g.color || '#10181b');
-    halo.classList.add('swap');
-    const c = val(g.cover);
-    setTimeout(() => { halo.style.backgroundImage = 'url("' + (thumb(c) || c) + '")'; halo.classList.remove('swap'); }, 250);
-  }
-  function watch() {
-    if (io) { io.disconnect(); io = null; }
-    const els = [...document.querySelectorAll('.game')];
-    if (!els.length) return;
-    setActive(els[0].dataset.id);
-    // en liste, les cartes défilent trop vite : la couleur reste figée sur le premier jeu
-    if ($('#games').classList.contains('list')) return;
-    if (!('IntersectionObserver' in window)) return;
-    const seen = new Map();
-    io = new IntersectionObserver(es => {
-      es.forEach(e => seen.set(e.target.dataset.id, e.intersectionRatio));
-      let best = null, r = 0.35;
-      seen.forEach((v, k) => { if (v > r) { r = v; best = k; } });
-      if (best) setActive(best);
-    }, { threshold: [0, .2, .35, .5, .65, .8, 1] });
-    els.forEach(el => io.observe(el));
-  }
-
-  /* ---------- grand / liste ---------- */
-  function applyView(v, animate) {
-    const go = () => {
-      $('#games').classList.toggle('list', v === 'liste');
-      document.querySelectorAll('.view button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
-      watch();   // liste : couleur figée sur le 1er jeu ; grand : suit de nouveau le jeu à l'écran
-    };
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (animate && !calm && document.startViewTransition) document.startViewTransition(go); else go();
-  }
-  // sans choix enregistré : Liste sur téléphone (tous les jeux en un coup d'œil), Grand sur un écran plus large
-  const phone = matchMedia('(max-width: 640px)').matches;
-  applyView(hub.view === 'liste' || hub.view === 'grand' ? hub.view : phone ? 'liste' : 'grand', false);
-  document.querySelectorAll('.view button').forEach(b => b.addEventListener('click', () => {
-    const v = b.dataset.view;
-    hub = load(); hub.launched = hub.launched || {}; hub.view = v; save(hub);
-    applyView(v, true);
-  }));
-
-  /* ---------- favoris ---------- */
-  function rerender() {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!calm && document.startViewTransition) return document.startViewTransition(render).updateCallbackDone.catch(() => {});
-    render(); return Promise.resolve();
-  }
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-fav]');
-    if (!b) return;
-    const id = b.dataset.fav;
-    hub = load(); hub.favs = hub.favs || {};
-    if (hub.favs[id]) delete hub.favs[id]; else hub.favs[id] = true;
-    save(hub);
-    rerender().then(() => { const nb = document.querySelector('[data-fav="' + id + '"]'); if (nb) nb.focus({ preventScroll: true }); });
-  });
-  $('#favfilter').addEventListener('click', () => {
-    hub = load(); hub.favOnly = !hub.favOnly; save(hub);
-    rerender();
-  });
-
-  document.addEventListener('click', e => {
-    const a = e.target.closest('[data-launch]');
-    if (!a) return;
-    hub = load(); hub.launched = hub.launched || {};
-    hub.launched[a.dataset.launch] = Date.now();
-    save(hub);
-  });
-
-  render();
-  if (hashGame()) goHash(true);
-  setTimeout(() => { $('#games').classList.remove('enter'); hashDone = true; }, 2500);
-  pushes().then(m => { if (m) { map = m; setTimeout(render, Math.max(0, 1250 - performance.now())); } });
-  // retour depuis un jeu : rafraîchir la progression
-  addEventListener('pageshow', e => { if (e.persisted) render(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
-
-  /* ---------- alertes : nouveaux jeux et grosses mises à jour ----------
-     Notifications push : le navigateur donne une adresse d'abonnement, gardée par le serveur ks-sync
-     (aucune donnée sur la personne). Quand une annonce est ajoutée à announcements.json, le serveur
-     réveille chaque abonné ; le service worker lit l'annonce et l'affiche, même hub fermé.
-     En plus : Periodic Background Sync (Android, hub installé) et vérification à chaque ouverture du hub.
-     L'état (activé, langue, annonces déjà vues) est rangé dans le Cache Storage, lisible par le service worker. */
-  const bell = $('#bell'), toastEl = $('#toast');
-  bellReady = true;
-  const STATE_CACHE = 'ks-state', STATE_KEY = '/__ks-state';
-  let notifOn = false, toastTimer;
-  function toast(msg) {
-    toastEl.textContent = msg; toastEl.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 5200);
-  }
-  function paintBell() {
-    const t = T();
-    bell.setAttribute('aria-pressed', String(notifOn));
-    $('#bell-label').textContent = notifOn ? t.bellOn : t.bellOff;
-    bell.title = notifOn ? t.bellTitleOn : t.bellTitleOff;
-    bell.setAttribute('aria-label', bell.title);
-  }
-  // copie de secours dans localStorage : un jeu du site peut vider le Cache Storage, qui est commun à tout keismey.github.io
-  const STATE_BACKUP = 'ks-alerts';
-  async function writeState(st) {
-    try { localStorage.setItem(STATE_BACKUP, JSON.stringify(st)); } catch (e) {}
-    try { await (await caches.open(STATE_CACHE)).put(STATE_KEY, new Response(JSON.stringify(st), { headers: { 'content-type': 'application/json' } })); } catch (e) {}
-  }
-  async function readState() {
-    try { const r = await (await caches.open(STATE_CACHE)).match(STATE_KEY); if (r) return await r.json(); } catch (e) {}
-    let st = {};
-    try { st = JSON.parse(localStorage.getItem(STATE_BACKUP) || '{}') || {}; } catch (e) {}
-    if (st.on !== undefined) await writeState(st);     // état perdu : on le remet pour le service worker
-    return st;
-  }
-  async function updateState(patch) {
-    const st = Object.assign(await readState(), patch);
-    await writeState(st);
-    return st;
-  }
-  const PUSH_API = 'https://ks-sync.keismeystudio.workers.dev/v1/';   // le même serveur que la synchro (ks-studio.js)
-  const pushPost = (a, b) => fetch(PUSH_API + a, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b || {}), credentials: 'omit' })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status));
-  let pushKey = null;
-  const loadKey = () => pushKey || (pushKey = pushPost('push/key').then(j => j.key).catch(e => { pushKey = null; throw e; }));
-  const keyBytes = k => Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((k.length + 3) % 4)), c => c.charCodeAt(0));
-  async function ensurePush(reg, force) {
-    if (!reg || !reg.pushManager) return false;
-    try {
-      let sub = await reg.pushManager.getSubscription();
-      const st = await readState();
-      if (sub && !force && st.pushAt && Date.now() - st.pushAt < 7 * 86400e3) return true;   // déjà signalé au serveur récemment
-      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(await loadKey()) });
-      await pushPost('push/subscribe', { endpoint: sub.endpoint });
-      await updateState({ pushAt: Date.now() });
-      return true;
-    } catch (e) { return false; }
-  }
-  async function dropPush() {
-    try {
-      const reg = await navigator.serviceWorker.ready, sub = reg.pushManager && await reg.pushManager.getSubscription();
-      if (!sub) return;
-      await pushPost('push/unsubscribe', { endpoint: sub.endpoint }).catch(() => {});
-      await sub.unsubscribe();
-    } catch (e) {}
-    await updateState({ pushAt: 0 });
-  }
-  async function ensurePeriodic(reg) {
-    if (!('periodicSync' in reg)) return false;
-    try {
-      const ps = await navigator.permissions.query({ name: 'periodic-background-sync' });
-      if (ps.state !== 'granted') return false;
-      await reg.periodicSync.register('ks-news', { minInterval: 12 * 3600e3 });
-      return true;
-    } catch (e) { return false; }
-  }
-  async function enableAlerts() {
-    let perm = Notification.permission;
-    if (perm === 'default') perm = await Notification.requestPermission();
-    if (perm !== 'granted') { toast(T().notifBlocked); return; }
-    const reg = await navigator.serviceWorker.ready;
-    let ids = [];
-    try { const r = await fetch('/announcements.json', { cache: 'no-store' }); if (r.ok) ids = (await r.json()).map(n => n.id); } catch (e) {}
-    const st = await readState();
-    // les annonces déjà publiées ne déclenchent rien : seules les prochaines seront notifiées
-    await updateState({ on: true, lang, seen: [...new Set([...(st.seen || []), ...ids])] });
-    notifOn = true; paintBell();
-    const push = await ensurePush(reg, true), periodic = await ensurePeriodic(reg);
-    toast(push || periodic ? T().notifOnBg : T().notifOnOpen);
-  }
-  async function disableAlerts() {
-    await updateState({ on: false });
-    await dropPush();
-    try { const reg = await navigator.serviceWorker.ready; if ('periodicSync' in reg) await reg.periodicSync.unregister('ks-news'); } catch (e) {}
-    notifOn = false; paintBell(); toast(T().notifOff);
-  }
-  if ('Notification' in window && 'serviceWorker' in navigator && 'caches' in window) {
-    bell.hidden = false; paintBell();
-    if ('PushManager' in window && Notification.permission !== 'denied') loadKey().catch(() => {});   // clé prête avant le clic (iPhone)
-    bell.addEventListener('click', () => (notifOn ? disableAlerts() : enableAlerts()));
-    readState().then(async st => {
-      notifOn = !!st.on && Notification.permission === 'granted';
-      paintBell();
-      if (!notifOn) return;
-      const reg = await navigator.serviceWorker.ready;
-      await ensurePeriodic(reg);                       // si le hub a été installé depuis
-      await ensurePush(reg);                           // abonnement push (créé ou rappelé au serveur chaque semaine)
-      if (reg.active) reg.active.postMessage({ type: 'ks-check' });
-    });
-  }
-
-  /* ---------- compte : synchro des sauvegardes ----------
-     Toute la logique est dans ks-studio.js (KS.account), commun aux jeux : ici, seulement l'affichage.
-     Le bouton Google n'est chargé que si l'encart est visible et que personne n'est connecté.
-     Tant que SYNC_API et GOOGLE_ID sont vides dans ks-studio.js, l'encart reste caché. */
-  const ACC = window.KS && window.KS.account;
-  let conflicts = [], syncing = false, lastRec = 0, gLoad = null, gInit = false, gLang = null;
-  function when(ts) {
-    const t = T(), m = Math.round((Date.now() - ts) / 60000);
-    if (m < 1) return t.accNow;
-    if (m < 60) return t.accMin(m);
-    return t.accAt(new Date(ts).toLocaleString(t.locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
-  }
-  function paintAccount() {
-    const t = T(), on = ACC.signedIn();
-    const ab = $('#accbtn'), lbl = on ? (conflicts.length ? t.accBtnConf : t.accBtnOn) : t.accBtnOff;
-    ab.classList.toggle('ok', on && !conflicts.length); ab.classList.toggle('warn', on && !!conflicts.length);
-    $('#accbtn-label').textContent = lbl; ab.title = lbl;
-    $('#acc-out').hidden = on; $('#acc-in').hidden = !on;
-    if (!on) { googleButton(); return; }
-    const s = ACC.lastSync();
-    $('#acc-status').textContent = syncing ? t.accSyncing : s ? t.accSynced(when(s)) : t.accOn;
-    $('#acc-conf').hidden = !conflicts.length;
-    if (conflicts.length) $('#acc-conf-txt').textContent = t.accConf(conflicts.length);
-  }
-  function loadGoogle() {
-    if (!gLoad) gLoad = new Promise((ok, ko) => {
-      const s = document.createElement('script');
-      s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
-      s.onload = ok; s.onerror = () => { gLoad = null; ko(); };
-      document.head.appendChild(s);
-    });
-    return gLoad;
-  }
-  function googleButton() {
-    if (gLang === lang) return;
-    loadGoogle().then(() => {
-      if (!gInit) { google.accounts.id.initialize({ client_id: ACC.clientId, callback: onCredential, ux_mode: 'popup', auto_select: false, itp_support: true }); gInit = true; }
-      const el = $('#g-btn'); el.innerHTML = '';
-      const w = Math.max(220, Math.min(400, Math.floor($('#g-wrap').clientWidth || 320)));
-      el.style.width = w + 'px';
-      google.accounts.id.renderButton(el, { type: 'standard', theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', logo_alignment: 'center', width: w, locale: lang === 'en' ? 'en' : 'fr' });
-      gLang = lang;
-    }).catch(() => {});
-  }
-  function after(r, firstTime) {
-    syncing = false; lastRec = Date.now();
-    conflicts = r.conflicts;
-    if (r.changed) render();
-    paintAccount();
-    if (conflicts.length) openSync();
-    else if (firstTime) toast(r.changed ? T().accGot : T().accFirst);
-  }
-  async function onCredential(resp) {
-    $('#acc-err').hidden = true;
-    syncing = true;
-    try { after(await ACC.login(resp.credential), true); }
-    catch (e) {
-      syncing = false; paintAccount();
-      if (ACC.signedIn()) { toast(T().accSyncErr); return; }   // connecté, mais le rapprochement a échoué : on réessaiera
-      $('#acc-err').textContent = T().accLoginErr; $('#acc-err').hidden = false;
-    }
-  }
-  async function reconcile(manual) {
-    if (!ACC.signedIn() || syncing) return;
-    syncing = true; paintAccount();
-    try {
-      const r = await ACC.reconcile();
-      after(r, false);
-      if (manual && !r.conflicts.length) toast(r.changed ? T().accGot : T().accDone);
-    } catch (e) {
-      syncing = false; lastRec = Date.now(); paintAccount();
-      if (manual && ACC.signedIn()) toast(T().accSyncErr);
-    }
-  }
-
-  // Écran de choix : pour chaque jeu en conflit, les deux parties côte à côte, avec le résumé de la carte du jeu
-  const sdlg = $('#sync-dlg');
-  const gameOf = jeu => games.find(g => (g.path || '').indexOf('/' + jeu + '/') === 0 || (jeu === 'Pico-Clinic' && g.id === 'pico-clinic'));
-  function openSync() {
-    const t = T(), list = $('#sync-list');
-    list.innerHTML = conflicts.map((c, i) => {
-      const g = gameOf(c.jeu), name = g ? (lang === 'en' && g.en && g.en.name) || g.name : c.jeu;
-      const opt = (side, title, ts) => '<div class="opt" data-i="' + i + '" data-side="' + side + '"><b>' + esc(title) + '</b>' +
-        '<span class="sum">' + esc(t.inProgress) + '</span>' + (ts ? '<span>' + esc(t.syMod(when(ts))) + '</span>' : '') +
-        '<button type="button" class="btn solid"' + (c.done ? ' disabled' : '') + '>' + esc(t.syKeep) + '</button></div>';
-      return '<div class="game-c"><h3>' + esc(name) + '</h3><div class="opts">' + opt('local', t.syHere, c.lt) + opt('remote', t.syOnline, c.updated) + '</div></div>';
-    }).join('');
-    conflicts.forEach((c, i) => ['local', 'remote'].forEach(side => {
-      ACC.summary(c.jeu, side === 'local' ? c.local : c.remote, lang).then(s => {
-        const el = list.querySelector('.opt[data-i="' + i + '"][data-side="' + side + '"] .sum');
-        if (el && s) el.textContent = s.join(' · ');
-      });
-    }));
-    if (sdlg.showModal) { if (!sdlg.open) sdlg.showModal(); } else sdlg.setAttribute('open', '');
-  }
-  function closeSync() { if (sdlg.close) sdlg.close(); else { sdlg.removeAttribute('open'); afterSync(); } }
-  function afterSync() { conflicts = conflicts.filter(c => !c.done); paintAccount(); }
-  $('#sync-list').addEventListener('click', async e => {
-    const b = e.target.closest('.opt .btn'); if (!b) return;
-    const opt = b.closest('.opt'), c = conflicts[+opt.dataset.i];
-    if (!c || c.done) return;
-    b.disabled = true;
-    const ok = await ACC.resolve(c, opt.dataset.side).catch(() => false);
-    if (!ok) { b.disabled = false; toast(T().accSyncErr); return; }
-    c.done = true;
-    opt.classList.add('chosen');
-    opt.closest('.game-c').querySelectorAll('.btn').forEach(x => { x.disabled = true; });
-    if (opt.dataset.side === 'remote') render();
-    if (conflicts.every(x => x.done)) { setTimeout(closeSync, 500); toast(T().syAllDone); }
-  });
-  $('#sync-x').addEventListener('click', closeSync);
-  sdlg.addEventListener('click', e => { if (e.target === sdlg) closeSync(); });
-  sdlg.addEventListener('close', afterSync);
-
-  // Petite fenêtre de confirmation (suppression du compte)
-  const adlg = $('#ask-dlg');
-  function ask(title, text, yes) {
-    return new Promise(ok => {
-      let done = false;
-      const end = v => { if (done) return; done = true; if (adlg.close && adlg.open) adlg.close(); else adlg.removeAttribute('open'); ok(v); };
-      $('#ask-title').textContent = title; $('#ask-text').textContent = text; $('#ask-yes').textContent = yes;
-      $('#ask-yes').onclick = () => end(true);
-      $('#ask-no').onclick = () => end(false);
-      adlg.onclick = e => { if (e.target === adlg) end(false); };
-      adlg.onclose = () => end(false);
-      if (adlg.showModal) adlg.showModal(); else adlg.setAttribute('open', '');
-      setTimeout(() => $('#ask-no').focus(), 50);
-    });
-  }
-
-  if (ACC && ACC.enabled) {
-    $('#account').hidden = false;
-    $('#accbtn').hidden = false;
-    accReady = true;
-    $('#accbtn').addEventListener('click', () => {
-      const box = $('#account'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (conflicts.length && ACC.signedIn()) { openSync(); return; }
-      box.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-      box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
-    });
-    paintAccount();
-    $('#acc-choose').addEventListener('click', openSync);
-    $('#acc-sync').addEventListener('click', () => reconcile(true));
-    $('#acc-out-btn').addEventListener('click', async () => { await ACC.logout(); conflicts = []; paintAccount(); toast(T().accBye); });
-    $('#acc-del').addEventListener('click', async () => {
-      const t = T();
-      if (!(await ask(t.accDelTitle, t.accDelText, t.accDelYes))) return;
-      try { await ACC.remove(); conflicts = []; paintAccount(); toast(t.accDeleted); }
-      catch (e) { toast(t.accSyncErr); }
-    });
-    if (ACC.signedIn()) reconcile(false);
-    // retour sur le hub : on rattrape ce qui a été joué ailleurs (au plus toutes les 30 s)
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastRec > 30000) reconcile(false); });
-    setInterval(() => { if (ACC.signedIn() && !syncing) paintAccount(); }, 60000);   // « il y a N min »
-  }
-
-  /* ---------- formulaire de contact ----------
-     Pas de serveur : FormSubmit relaie le message par e-mail vers la boîte du studio.
-     Au tout premier envoi, FormSubmit envoie un e-mail d'activation à cette adresse :
-     il faut cliquer dessus une fois, sinon rien n'arrive.
-     FORM_TO est la clé FormSubmit qui remplace l'adresse e-mail du studio,
-     pour qu'elle n'apparaisse pas dans le code. */
-  const FORM_TO = 'fc5ba88a39307caadfc8b869acdb7983';
-  const dlg = $('#form-dlg'), cform = $('#contact-form');
-  const fmMsg = $('#fm-msg'), fmSend = $('#fm-send');
-  function showMsg(txt) { fmMsg.textContent = txt; fmMsg.classList.add('err'); fmMsg.hidden = false; }
-  function resetForm() {
-    cform.reset(); fmMsg.hidden = true;
-    $('#fm-fields').hidden = false; $('#fm-done').hidden = true;
-    fmSend.disabled = false; fmSend.querySelector('span').textContent = T().fmSend;
-  }
-  function openForm() {
-    if ($('#fm-done').hidden === false) resetForm();
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    setTimeout(() => $('#fm-subject').focus(), 50);
-  }
-  function closeForm() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
-  $('#open-form').addEventListener('click', openForm);
-  // vote du labo et « Donner mon avis » sur chaque carte
-  if (voterId) votePost().then(() => { lastHtml = ''; render(); }).catch(() => {});
-  document.addEventListener('click', e => {
-    const av = e.target.closest('[data-avis]');
-    if (av) {
-      openForm();
-      $('#fm-type').value = "Retour d'expérience";
-      $('#fm-subject').value = av.dataset.avis + ' : ';
-      return;
-    }
-    const b = e.target.closest('button[data-vote]');
-    if (!b || b.disabled) return;
-    const jeu = b.dataset.vote, v = b.getAttribute('aria-pressed') === 'true' ? 0 : +b.dataset.v;
-    b.disabled = true;
-    votePost(jeu, v).then(() => {
-      lastHtml = ''; render();
-      const nb = document.querySelector('button[data-vote="' + jeu + '"][data-v="' + b.dataset.v + '"]');
-      if (nb) nb.focus({ preventScroll: true });
-    }).catch(() => { b.disabled = false; toast(T().voteErr); });
-  });
-  // lien « Signaler un bug » des jeux : /?contact=bug&jeu=Nom du jeu → formulaire prérempli
-  (() => {
-    let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
-    if (q.get('contact') !== 'bug') return;
-    const jeu = (q.get('jeu') || '').slice(0, 60);
-    try { const u = new URL(location.href); ['contact', 'jeu'].forEach(k => u.searchParams.delete(k)); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {}
-    openForm();
-    $('#fm-type').value = 'Bug';
-    if (jeu) { $('#fm-subject').value = jeu + ' : '; $('#fm-body').placeholder = lang === 'en' ? 'What were you doing when it happened?' : 'Que faisais-tu quand c’est arrivé ?'; }
-  })();
-  $('#close-form').addEventListener('click', closeForm);
-  $('#fm-ok').addEventListener('click', () => { closeForm(); resetForm(); });
-  dlg.addEventListener('click', e => { if (e.target === dlg) closeForm(); });   // toucher le fond ferme
-  cform.addEventListener('submit', async e => {
-    e.preventDefault();
-    const t = T();
-    const fd = new FormData(cform);
-    const titre = String(fd.get('titre') || '').trim();
-    const message = String(fd.get('message') || '').trim();
-    const type = String(fd.get('type') || 'Autre');
-    if (!titre || !message) { showMsg(t.fmMissing); return; }
-    if (fd.get('_honey')) { $('#fm-fields').hidden = true; $('#fm-done').hidden = false; return; }   // robot : on fait semblant
-    fmMsg.hidden = true;
-    fmSend.disabled = true; fmSend.querySelector('span').textContent = t.fmSending;
-    try {
-      const r = await fetch('https://formsubmit.co/ajax/' + FORM_TO, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: '[Hub] ' + type + ' : ' + titre,
-          _template: 'table',
-          _captcha: 'false',
-          Type: type,
-          Titre: titre,
-          Message: message,
-          Langue: lang.toUpperCase(),
-          Navigateur: navigator.userAgent,
-          Mode: standalone ? 'Hub installé' : 'Navigateur'
-        })
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === 'false') throw 0;
-      $('#fm-fields').hidden = true; $('#fm-done').hidden = false;
-      $('#fm-ok').focus();
-    } catch (err) {
-      showMsg(t.fmError);
-      fmSend.disabled = false; fmSend.querySelector('span').textContent = t.fmSend;
-    }
-  });
-
-  /* ---------- installation ---------- */
-  const standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone;
-  let deferred = null;
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#install').hidden = false; });
-  $('#install').addEventListener('click', async () => {
-    if (!deferred) return;
-    deferred.prompt();
-    await deferred.userChoice.catch(() => {});
-    deferred = null; $('#install').hidden = true;
-  });
-  addEventListener('appinstalled', () => { $('#install').hidden = true; });
-  if (!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) $('#ios-hint').hidden = false;
-
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-})();
-</script>
+<script src="sortis.js"></script>
+<script src="site.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cdb82226cd1b401d9e4f4e899f9b8425"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
