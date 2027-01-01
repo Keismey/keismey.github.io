@@ -29,7 +29,7 @@
       tabs: ['Histoire', 'Vidéo', 'Captures', 'En bref'], trailer: n => 'Voir la bande-annonce de ' + n, onYT: 'Ouvrir dans YouTube', shot: (i, n, g) => 'Capture ' + i + ' sur ' + n + ' de ' + g,
       stdTitle: n => n + ' jeux, une seule personne aux manettes', numbers: ['Dix', 'Onze', 'Douze', 'Treize', 'Quatorze', 'Quinze', 'Seize', 'Dix-sept', 'Dix-huit', 'Dix-neuf', 'Vingt'],
       stdText: "J'imagine et je teste chaque jeu moi-même, et je les réalise avec l'aide de l'IA.", stdMore: ' Tous commencent au labo. Ceux que tu préfères partent sur Google Play.',
-      favOn: 'Ajouté à tes favoris, en tête du labo à ta prochaine visite.', favOff: 'Retiré de tes favoris.', favShort: 'Favori', voted: 'Vote compté, merci\u00a0!', otherLang: 'Jouer en anglais',
+      favOn: 'Ajouté à tes favoris, en tête du labo à ta prochaine visite.', favOff: 'Retiré de tes favoris.', favShort: 'Favori', voted: 'Vote compté, merci\u00a0!', voteMoved: 'Vote changé. Toujours une seule voix par jeu.', voteOff: 'Vote retiré.', otherLang: 'Jouer en anglais',
       chipInstall: "Installe l'appli du studio", chipClose: 'Masquer',
       home: 'Keismey Studio, accueil', lang: 'Langue',
       privacy: "Mesure d'audience anonyme (Cloudflare), sans cookie.",
@@ -89,7 +89,7 @@
       tabs: ['Story', 'Trailer', 'Images', 'In short'], trailer: n => 'Watch the ' + n + ' trailer', onYT: 'Open in YouTube', shot: (i, n, g) => 'Screenshot ' + i + ' of ' + n + ' from ' + g,
       stdTitle: n => n + ' games, one person at the controls', numbers: ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'],
       stdText: 'I design and test every game myself, and build them with the help of AI.', stdMore: ' They all start in the lab. The ones you like best move on to Google Play.',
-      favOn: 'Added to your favorites, first in the lab on your next visit.', favOff: 'Removed from your favorites.', favShort: 'Favorite', voted: 'Vote counted, thank you!', otherLang: 'Play in French',
+      favOn: 'Added to your favorites, first in the lab on your next visit.', favOff: 'Removed from your favorites.', favShort: 'Favorite', voted: 'Vote counted, thank you!', voteMoved: 'Vote changed. Still one vote per game.', voteOff: 'Vote removed.', otherLang: 'Play in French',
       chipInstall: 'Install the studio app', chipClose: 'Hide',
       home: 'Keismey Studio, home', lang: 'Language',
       privacy: 'Anonymous visit statistics (Cloudflare), no cookies.',
@@ -823,9 +823,10 @@
     const b = e.target.closest('button[data-vote]');
     if (!b || b.disabled) return;
     const jeu = b.dataset.vote, v = b.getAttribute('aria-pressed') === 'true' ? 0 : +b.dataset.v;
+    const had = !!(votes && votes.mine[jeu]);
     b.disabled = true;
     votePost(jeu, v).then(() => {
-      render(); if (v) toast(T().voted);
+      render(); toast(v ? had ? T().voteMoved : T().voted : T().voteOff);
       const nb = document.querySelector('button[data-vote="' + jeu + '"][data-v="' + b.dataset.v + '"]');
       if (nb) nb.focus({ preventScroll: true });
     }).catch(() => { b.disabled = false; toast(T().voteErr); });
