@@ -82,9 +82,16 @@ export default {
         else await env.DB.prepare('DELETE FROM push WHERE endpoint = ?').bind(ep).run();
         return reply(200, { ok: true });
       }
-      // vote du labo « mérite le Play Store ? » : une voix par appareil, sans compte
+      // vote du labo « mérite le Play Store ? » : une voix par compte si le joueur est connecté, sinon une par appareil
       if (action === 'vote' || action === 'vote/list') {
-        const vh = VOTER_RE.test(body.voter || '') ? await sha('vote:' + body.voter) : null;
+        const dev = VOTER_RE.test(body.voter || '') ? await sha('vote:' + body.voter) : null;
+        const who = body.t ? await auth(env, body.t) : null;      // jeton absent ou périmé : vote de l'appareil
+        const vh = who ? await voteId(who) : dev;
+        // appareil connecté : ses votes passent au compte ; si le compte a déjà voté pour un jeu, c'est ce vote-là qui reste
+        if (who && dev) await env.DB.batch([
+          env.DB.prepare('INSERT OR IGNORE INTO votes (jeu, voter, v, updated) SELECT jeu, ?, v, updated FROM votes WHERE voter = ?').bind(vh, dev),
+          env.DB.prepare('DELETE FROM votes WHERE voter = ?').bind(dev)
+        ]);
         if (action === 'vote') {
           const v = body.v;
           if (!vh || !JEU_RE.test(body.jeu || '') || ![1, -1, 0].includes(v)) return reply(400, { error: 'vote' });
@@ -140,6 +147,7 @@ export default {
       if (action === 'delete') {
         await env.DB.batch([
           env.DB.prepare('DELETE FROM saves WHERE uid = ?').bind(uid),
+          env.DB.prepare('DELETE FROM votes WHERE voter = ?').bind(await voteId(uid)),
           env.DB.prepare('DELETE FROM sessions WHERE uid = ?').bind(uid),
           env.DB.prepare('DELETE FROM users WHERE uid = ?').bind(uid)
         ]);
@@ -271,6 +279,8 @@ async function login(env, credential) {
   ]);
   return { token };
 }
+
+const voteId = uid => sha('vote-compte:' + uid);   // un compte = un votant
 
 async function auth(env, t) {
   if (typeof t !== 'string' || t.length < 20 || t.length > 100) return null;
