@@ -239,6 +239,7 @@ window.GAMES = [
     accent: '#e0a040',
     extra: [{ label: 'Play in English', path: '/Pas-ce-soir/?lang=en' }],
     en: {
+      name: 'Not in My Tavern',
       genre: 'Tavern management & choices',
       tagline: 'Sort adventurers at the door, send the best on quests and buy the tavern from old Gustave.',
       court: 'Choose who gets in, serve the room, then buy the tavern.',

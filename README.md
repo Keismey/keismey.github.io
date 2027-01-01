@@ -49,7 +49,7 @@ et `#lanterval`, `#oxyblox`, `#pico-clinic` pour les jeux sortis.
 
 Tout est dans `sortis.js` : copier un bloc, mettre l'illustration et les captures (9:16) dans `visuels/`, remplir les textes
 français et anglais, le lien Google Play et la bande-annonce YouTube. Un jeu « Bientôt » renvoie à un jeu du labo (`labo: 'id'`).
-Le même fichier contient les réseaux et les pages légales (les passages entre `[[ ]]` restent à compléter).
+Le même fichier contient les réseaux et les pages légales (un passage entre `[[ ]]` s'affiche surligné, à compléter).
 
 ## Fichiers communs aux jeux
 

@@ -9,7 +9,7 @@
   - f, fw  : cadrage sur téléphone et sur ordinateur ; fx : particules
   - fr, en : textes. bref = lignes de l'onglet « En bref »
 
-  Les passages entre [[ ]] dans les pages légales restent à compléter : ils sont surlignés sur le site.
+  Dans les pages légales, un passage écrit entre [[ ]] est surligné sur le site : à compléter.
 */
 window.SORTIS = [
   {
@@ -81,21 +81,6 @@ window.SORTIS = [
     }
   },
   {
-    labo: 'cartographe', taille: '36px', fiche: '#14343d',
-    fr: {
-      prix: 'Bientôt sur Google Play. Déjà jouable au labo.',
-      histoire: 'Le roi veut une carte de son royaume. Écoute les habitants, place les lieux, trace les routes et rends-lui ta carte.',
-      points: [['Huit contrées', 'À relever une par une, à partir de témoignages.']],
-      bref: [['État', 'En préparation pour Android'], ['Au labo', 'Gratuit et sans pub']]
-    },
-    en: {
-      prix: 'Coming soon to Google Play. Already playable in the lab.',
-      histoire: 'The king wants a map of his realm. Listen to the villagers, place the landmarks, trace the roads and hand him your map.',
-      points: [['Eight regions', 'To chart one by one, from what people tell you.']],
-      bref: [['Status', 'Being prepared for Android'], ['In the lab', 'Free and ad-free']]
-    }
-  },
-  {
     labo: 'pas-ce-soir', taille: '42px', fiche: '#2f1b1c', captures: ['t-1', 't-2', 't-3', 't-4', 't-5'],
     fr: {
       prix: 'Bientôt sur Google Play. Déjà jouable au labo.',
@@ -117,14 +102,14 @@ window.LEGAL = [
   {
     id: 'mentions', d: 'M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6',
     fr: { titre: 'Mentions légales', sous: 'Qui publie le site', parties: [
-      ['Éditeur du site', 'Keismey Studio, [[nom et statut]], [[adresse]], [[SIRET, si tu en as un]].', 'Responsable de la publication : [[nom]].'],
-      ['Contact', 'Par le formulaire « Écrire au studio », ou à l’adresse [[e-mail de contact]].'],
+      ['Éditeur du site', 'Keismey Studio, le studio de jeux indépendant de Keismey, qui est aussi responsable de la publication.'],
+      ['Contact', 'Par le formulaire « Écrire au studio », ou à l’adresse keismeystudio@gmail.com.'],
       ['Hébergement', 'GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, pour le site. Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis, pour les comptes, les votes et les alertes.'],
       ['Droits d’auteur', 'Les jeux, leurs textes, leurs images et leurs musiques appartiennent à Keismey Studio. Google Play et Android sont des marques de Google LLC.']
     ] },
     en: { titre: 'Legal notice', sous: 'Who runs this site', parties: [
-      ['Publisher', 'Keismey Studio, [[name and status]], [[address]], [[company number, if any]].', 'Publication manager: [[name]].'],
-      ['Contact', 'Through the “Write to the studio” form, or at [[contact email]].'],
+      ['Publisher', 'Keismey Studio, the independent game studio of Keismey, who is also the publication manager.'],
+      ['Contact', 'Through the “Write to the studio” form, or at keismeystudio@gmail.com.'],
       ['Hosting', 'GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, for the site. Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, for accounts, votes and alerts.'],
       ['Copyright', 'The games, their texts, images and music belong to Keismey Studio. Google Play and Android are trademarks of Google LLC.']
     ] }
@@ -152,7 +137,7 @@ window.LEGAL = [
     en: { titre: 'Privacy', sous: 'The site and each app', parties: [
       ['In short', 'Lab games have no ads, and visit statistics use no cookies. The account keeps neither your name nor your email.', 'Trailers come from YouTube. Nothing is loaded from YouTube until you press play.']
     ] },
-    liens: [['confidentialite.html', { fr: 'Le site et le labo', en: 'The site and the lab' }], ['confidentialite-lanterval.html', 'Lanterval'], ['confidentialite-oxyblox.html', 'Oxyblox'], ['confidentialite-pico-clinic.html', 'Pico-Clinic'], ['confidentialite-le-cartographe.html', { fr: 'Le Cartographe', en: 'The Cartographer' }], ['confidentialite-pas-ce-soir.html', 'Pas ce soir']]
+    liens: [['confidentialite.html', { fr: 'Le site et le labo', en: 'The site and the lab' }], ['confidentialite-lanterval.html', 'Lanterval'], ['confidentialite-oxyblox.html', 'Oxyblox'], ['confidentialite-pico-clinic.html', 'Pico-Clinic'], ['confidentialite-le-cartographe.html', { fr: 'Le Cartographe', en: 'The Cartographer' }], ['confidentialite-pas-ce-soir.html', { fr: 'Pas ce soir', en: 'Not in My Tavern' }]]
   }
 ];
 
