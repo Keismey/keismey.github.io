@@ -1,6 +1,9 @@
 # Keismey Studio
 
-Le hub des jeux de Keismey Studio : https://keismey.github.io/
+Le site de Keismey Studio : https://keismey.github.io/
+
+Quatre écrans, sans défilement vertical : **Jeux** (jeux sortis et bientôt sortis), **Labo** (jeux en test), **Studio**
+(présentation, réseaux, contact) et **Infos** (mentions légales, conditions, confidentialité, langue).
 
 Une seule appli à installer sur le téléphone. Chaque jeu s'ouvre dedans.
 
@@ -30,12 +33,23 @@ lancé par le code) : Chrome saute au retour les entrées créées sans geste.
 
 1. Le jeu doit être publié sur GitHub Pages depuis son dépôt (il sera alors à `https://keismey.github.io/<Nom-du-depot>/`).
 2. Dans `games.js`, copier un bloc existant et remplir les champs (nom, chemin, couverture, couleurs).
+   Pour un bel écran au labo, ajouter aussi `court` (phrase courte) et `scene` (illustration en hauteur dans `visuels/`,
+   environ 860 px de large, cadrage, couleurs, particules). Sans `scene`, le labo utilise la couverture du jeu.
 3. Lancer `python3 outils/vignettes.py` : il fabrique la couverture et l'icône du hub (`vignettes/`, `vignettes.js`).
    Sans ça, le hub affiche les images d'origine du jeu, plus lourdes. À relancer aussi si une couverture change.
 4. Ajouter le jeu dans `sitemap.xml` (une ligne) et dans `outils/verifier-copies.sh` (dépôt et dossier des fichiers communs).
 5. Optionnel : ajouter un raccourci dans `manifest.webmanifest` (`shortcuts`), pour l'appui long sur l'icône.
 
 Lien direct vers la fiche d'un jeu dans le hub : `https://keismey.github.io/#<id>` (l'`id` de `games.js`, par exemple `#abysses`).
+
+Autres adresses : `#jeux`, `#labo`, `#studio`, `#infos`, `#account` (compte), `#mentions`, `#conditions`, `#confidentialite`,
+et `#lanterval`, `#oxyblox`, `#pico-clinic` pour les jeux sortis.
+
+## Ajouter un jeu sorti
+
+Tout est dans `sortis.js` : copier un bloc, mettre l'illustration et les captures (9:16) dans `visuels/`, remplir les textes
+français et anglais, le lien Google Play et la bande-annonce YouTube. Un jeu « Bientôt » renvoie à un jeu du labo (`labo: 'id'`).
+Le même fichier contient les réseaux et les pages légales (les passages entre `[[ ]]` restent à compléter).
 
 ## Fichiers communs aux jeux
 
@@ -45,7 +59,9 @@ recopie. Chaque lundi, GitHub vérifie que les 14 copies sont identiques à cell
 
 ## Fichiers
 
-- `index.html` — la page du hub
+- `index.html`, `site.css`, `site.js` — la page du site, son habillage et son fonctionnement
+- `sortis.js` — jeux sortis et bientôt sortis, réseaux, pages légales
+- `visuels/` — illustrations plein écran, captures et logo
 - `games.js` — la liste des jeux et la lecture de leur progression
 - `vignettes/`, `vignettes.js` — couvertures et icônes allégées pour le hub (faites par `outils/vignettes.py`)
 - `sw.js` — mode hors ligne du hub (ne touche pas aux jeux) ; changer `VERSION` à chaque mise en ligne qui touche
@@ -53,7 +69,7 @@ recopie. Chaque lundi, GitHub vérifie que les 14 copies sont identiques à cell
 - `404.html` — page « introuvable » de tout le site : un nom de jeu mal écrit (`/abysses`) renvoie vers le bon jeu
 - `robots.txt`, `sitemap.xml` — pour les moteurs de recherche
 - `ks-back.js`, `ks-studio.js` — fichiers communs aux jeux (copies de référence)
-- `fonts/` — Alegreya et Alegreya Sans en .woff2 (licence SIL OFL, voir `fonts/OFL.txt`)
+- `fonts/` — Montserrat, Cinzel, Bungee et Bagel Fat One (site), Alegreya et Alegreya Sans (pages de confidentialité et 404), en .woff2 (licence SIL OFL, voir `fonts/OFL.txt`)
 
 ## Prévenir les joueurs (alertes)
 
@@ -75,7 +91,7 @@ et à chaque ouverture. Seules les annonces publiées après l'activation sont n
 
 ## Quoi de neuf ? (sans notification)
 
-La carte « Quoi de neuf ? » en haut du hub affiche la nouvelle la plus récente (moins de 45 jours) lue dans
+Une petite annonce sous la barre du haut (écrans Jeux et Labo, masquable) affiche la nouvelle la plus récente (moins de 45 jours) lue dans
 `announcements.json` **et** dans `news.json`. Même format dans les deux fichiers.
 - `announcements.json` : affichée **et** notifiée aux personnes qui ont activé « Me prévenir ».
 - `news.json` : affichée seulement, aucune notification. À utiliser pour les nouvelles qui ne méritent pas une alerte.

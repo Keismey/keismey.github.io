@@ -8,6 +8,12 @@
   - focus   : point de cadrage de la couverture (object-position CSS)
   - color   : couleur de fond quand le jeu est à l'écran
   - accent  : couleur du bouton « Jouer »
+  - court   : la phrase affichée sous le titre (sinon : tagline, qui reste lue en entier dans la fiche)
+  - scene   : l'écran du jeu au labo. Facultatif : sans lui, le labo prend cover, color et accent.
+              img    : illustration en hauteur, dans visuels/<img>.webp
+              f, fw  : cadrage sur téléphone et sur ordinateur (object-position CSS)
+              fx     : particules (fire, stars, dust, snow, soul, ember, bubble)
+              fond, accent : couleurs de l'écran ; k : taille du titre sur ordinateur (1 = normale)
   - extra   : liens secondaires (autre langue, etc.)
   - en      : ce qui change quand le hub est en anglais (genre, tagline, path, extra…).
               Sans path anglais, le jeu s'ouvre dans sa version française (frOnly: true l'indique).
@@ -22,6 +28,8 @@ window.GAMES = [
     name: 'Abysses',
     genre: 'Pêche nocturne',
     tagline: 'Pêche de nuit, vends ta prise au village et perce les secrets des abysses.',
+    court: 'Pêche de nuit, vends ta prise et perce les secrets du lac.',
+    scene: { img: 'abysses', f: '50% 62%', fw: '50% 40%', fx: 'bubble', fond: '#05232b', accent: '#5fe0c9' },
     path: '/Abysses/',
     repo: 'Abysses',
     cover: '/Abysses/a/75e83e3367e3.webp',
@@ -32,6 +40,7 @@ window.GAMES = [
     en: {
       genre: 'Night fishing',
       tagline: 'Fish by night, sell your catch in the village and uncover the secrets of the abyss.',
+      court: 'Fish by night, sell your catch and uncover the secrets of the lake.',
       path: '/Abysses/en.html',
       extra: [{ label: 'Jouer en Français', path: '/Abysses/' }]
     },
@@ -49,6 +58,8 @@ window.GAMES = [
     name: 'Les Chasseurs de Brume-Haute',
     genre: 'RPG de chasse au tour par tour',
     tagline: 'Traque des monstres au tour par tour, forge ton équipement avec leurs restes et monte en rang.',
+    court: 'Traque des monstres et forge ton équipement avec leurs restes.',
+    scene: { img: 'brume', f: '50% 62%', fw: '50% 66%', fx: 'dust', fond: '#17242a', accent: '#bddc7a', k: .62 },
     path: '/Les-Chasseurs-de-Brume-Haute/?lang=fr',
     repo: 'Les-Chasseurs-de-Brume-Haute',
     icon: '/Les-Chasseurs-de-Brume-Haute/icons/icon-192.png',
@@ -66,6 +77,7 @@ window.GAMES = [
       name: 'The Hunters of Brume-Haute',
       genre: 'Turn-based hunting RPG',
       tagline: 'Track monsters turn by turn, forge your gear from their remains and climb the ranks.',
+      court: 'Track down monsters and forge your gear from their remains.',
       path: '/Les-Chasseurs-de-Brume-Haute/?lang=en',
       extra: [{ label: 'Jouer en Français', path: '/Les-Chasseurs-de-Brume-Haute/?lang=fr' }]
     },
@@ -84,6 +96,8 @@ window.GAMES = [
     name: 'Légion Éternelle',
     genre: 'Idle RPG',
     tagline: 'Ta légion se bat même quand tu dors. Équipe-la, garde tes ultimes pour les boss et repousse le mur.',
+    court: 'Ta légion se bat même quand tu dors. Équipe-la et repousse le mur.',
+    scene: { img: 'legion', f: '50% 88%', fw: '50% 84%', fx: 'ember', fond: '#0c1119', accent: '#f2c94c', k: .8 },
     path: '/legion-eternelle/?lang=fr',
     repo: 'legion-eternelle',
     icon: '/legion-eternelle/assets/icon-192.png',
@@ -96,6 +110,7 @@ window.GAMES = [
     en: {
       genre: 'Idle RPG',
       tagline: 'Your legion fights even while you sleep. Gear it up, save your ultimates for the bosses and push back the wall.',
+      court: 'Your legion fights even while you sleep. Gear it up and push back the wall.',
       path: '/legion-eternelle/?lang=en',
       extra: [{ label: 'Jouer en Français', path: '/legion-eternelle/?lang=fr' }]
     },
@@ -114,6 +129,8 @@ window.GAMES = [
     name: 'Baffus Maximus',
     genre: 'Gestion de gladiateur',
     tagline: 'Entraîne ton gladiateur à coups de mini-jeux, envoie-le dans l’arène et fonde une dynastie de champions.',
+    court: 'Entraîne ton gladiateur et fonde une dynastie de champions.',
+    scene: { img: 'baffus', f: '50% 66%', fw: '50% 72%', fx: 'dust', fond: '#3a1713', accent: '#ffc24a', k: .8 },
     path: '/Baffus-Maximus/?lang=fr',
     repo: 'Baffus-Maximus',
     icon: '/Baffus-Maximus/icons/icon-192.png',
@@ -126,6 +143,7 @@ window.GAMES = [
     en: {
       genre: 'Gladiator management',
       tagline: 'Train your gladiator with mini-games, send him into the arena and found a dynasty of champions.',
+      court: 'Train your gladiator and found a dynasty of champions.',
       path: '/Baffus-Maximus/?lang=en',
       extra: [{ label: 'Jouer en Français', path: '/Baffus-Maximus/?lang=fr' }]
     },
@@ -144,6 +162,8 @@ window.GAMES = [
     name: 'Paper Sniper',
     genre: 'Enquête & tir de précision',
     tagline: 'Identifie ta cible dans une ville en papier, démasque ses sosies et n’aie droit qu’à un seul tir depuis les toits.',
+    court: 'Trouve ta cible dans une ville en papier. Tu n’as qu’un seul tir.',
+    scene: { img: 'sniper', f: '50% 70%', fw: '50% 72%', fx: 'dust', fond: '#1b2036', accent: '#ff8a7d' },
     path: '/Paper-Sniper/?lang=fr',
     repo: 'Paper-Sniper',
     icon: '/Paper-Sniper/icons/icon-192.png',
@@ -156,6 +176,7 @@ window.GAMES = [
     en: {
       genre: 'Investigation & sniping',
       tagline: 'Identify your target in a paper town, unmask the doubles and take one single shot from the rooftops.',
+      court: 'Find your target in a paper town. You only get one shot.',
       path: '/Paper-Sniper/?lang=en',
       extra: [{ label: 'Jouer en Français', path: '/Paper-Sniper/?lang=fr' }]
     },
@@ -174,6 +195,8 @@ window.GAMES = [
     name: 'La Dernière Forge',
     genre: 'Forge & aventure',
     tagline: 'Rallume la dernière forge, descends à la mine, chasse les créatures de la Rouille et brise la malédiction.',
+    court: 'Rallume la forge, descends à la mine et brise la malédiction.',
+    scene: { img: 'forge', f: '27% 50%', fw: '26% 50%', fx: 'ember', fond: '#14100e', accent: '#ff8d47', k: .72 },
     path: '/La-Derniere-Forge/?lang=fr',
     repo: 'La-Derniere-Forge',
     icon: '/La-Derniere-Forge/icons/icon-192.png',
@@ -187,6 +210,7 @@ window.GAMES = [
       name: 'The Last Forge',
       genre: 'Forge & adventure',
       tagline: 'Rekindle the last forge, delve into the mine, hunt the creatures of the Rust and break the curse.',
+      court: 'Rekindle the forge, delve into the mine and break the curse.',
       path: '/La-Derniere-Forge/?lang=en',
       extra: [{ label: 'Jouer en Français', path: '/La-Derniere-Forge/?lang=fr' }]
     },
@@ -204,6 +228,8 @@ window.GAMES = [
     name: 'Pas ce soir',
     genre: 'Gestion & décisions de taverne',
     tagline: 'Trie les aventuriers à la porte, envoie les meilleurs en quête et rachète la taverne au vieux Gustave.',
+    court: 'Choisis qui entre, sers la salle, puis rachète la taverne.',
+    scene: { img: 'taverne', f: '50% 70%', fw: '50% 76%', fx: 'snow', fond: '#170d12', accent: '#ffb04d', k: .86 },
     path: '/Pas-ce-soir/?lang=fr',
     repo: 'Pas-ce-soir',
     icon: '/Pas-ce-soir/icons/icon-192.png',
@@ -215,6 +241,7 @@ window.GAMES = [
     en: {
       genre: 'Tavern management & choices',
       tagline: 'Sort adventurers at the door, send the best on quests and buy the tavern from old Gustave.',
+      court: 'Choose who gets in, serve the room, then buy the tavern.',
       path: '/Pas-ce-soir/?lang=en',
       extra: [{ label: 'Jouer en Français', path: '/Pas-ce-soir/?lang=fr' }]
     },
@@ -232,6 +259,8 @@ window.GAMES = [
     name: 'Last Loop',
     genre: 'Survie & gestion ferroviaire',
     tagline: 'Fais tourner le dernier train, garde tes survivants en vie et fais tomber le Roi des Rails.',
+    court: 'Fais tourner le dernier train et garde tes survivants en vie.',
+    scene: { img: 'loop', f: '78% 50%', fw: '72% 50%', fx: 'dust', fond: '#2a1712', accent: '#ffb04d' },
     path: '/Last-Loop/?lang=fr',
     repo: 'Last-Loop',
     icon: '/Last-Loop/assets/icons/icon-192.png',
@@ -244,6 +273,7 @@ window.GAMES = [
     en: {
       genre: 'Railway survival & management',
       tagline: 'Keep the last train running, keep your survivors alive and bring down the Rail King.',
+      court: 'Keep the last train running and your survivors alive.',
       path: '/Last-Loop/?lang=en',
       extra: [{ label: 'Jouer en Français', path: '/Last-Loop/?lang=fr' }]
     },
@@ -262,6 +292,8 @@ window.GAMES = [
     name: 'Le Nécromancien de la Crypte',
     genre: 'Défense de crypte & couture de monstres',
     tagline: 'Recycle les héros tombés, couds des abominations avec leurs restes et défends ta crypte jusqu’à la cathédrale.',
+    court: 'Couds des abominations avec les restes des héros et défends ta crypte.',
+    scene: { img: 'necro', f: '50% 42%', fw: '50% 55%', fx: 'soul', fond: '#150d20', accent: '#7dff4a', k: .62 },
     path: '/Le-Necromancien-de-la-Crypte/?lang=fr',
     repo: 'Le-Necromancien-de-la-Crypte',
     icon: '/Le-Necromancien-de-la-Crypte/icons/icon-192.png',
@@ -275,6 +307,7 @@ window.GAMES = [
       name: 'The Necromancer of the Crypt',
       genre: 'Crypt defense & monster stitching',
       tagline: 'Recycle fallen heroes, stitch abominations from their remains and defend your crypt all the way to the cathedral.',
+      court: 'Stitch abominations from heroes’ remains and defend your crypt.',
       path: '/Le-Necromancien-de-la-Crypte/?lang=en',
       extra: [{ label: 'Jouer en Français', path: '/Le-Necromancien-de-la-Crypte/?lang=fr' }]
     },
@@ -292,6 +325,8 @@ window.GAMES = [
     name: 'Le Cartographe',
     genre: 'Déduction & cartographie',
     tagline: 'Dessine le monde d’après les témoignages des habitants : place les lieux, trace les routes et rends ta carte au roi.',
+    court: 'Dessine le monde d’après ce que racontent ses habitants.',
+    scene: { img: 'carto', f: '50% 60%', fx: 'dust', fond: '#0b2229', accent: '#e3c069', k: .72 },
     path: '/Le-Cartographe/?lang=fr',
     repo: 'Le-Cartographe',
     icon: '/Le-Cartographe/icon-192.png',
@@ -305,6 +340,7 @@ window.GAMES = [
       name: 'The Cartographer',
       genre: 'Deduction & mapmaking',
       tagline: 'Draw the world from the villagers’ testimonies: place the landmarks, trace the roads and hand your map to the king.',
+      court: 'Draw the world from what its people tell you.',
       path: '/Le-Cartographe/?lang=en',
       extra: [{ label: 'Jouer en Français', path: '/Le-Cartographe/?lang=fr' }]
     },
