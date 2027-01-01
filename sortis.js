@@ -102,13 +102,13 @@ window.LEGAL = [
   {
     id: 'mentions', d: 'M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6',
     fr: { titre: 'Mentions légales', sous: 'Qui publie le site', parties: [
-      ['Éditeur du site', 'Keismey Studio, le studio de jeux indépendant de Keismey, qui est aussi responsable de la publication.'],
+      ['Éditeur du site', 'Keismey Studio, édité par Nicolas Saint Martin, particulier, 110bis Rte de la Gare, Appt 7, 44120 Vertou, France. Responsable de la publication : Nicolas Saint Martin.'],
       ['Contact', 'Par le formulaire « Écrire au studio », ou à l’adresse keismeystudio@gmail.com.'],
       ['Hébergement', 'GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, pour le site. Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis, pour les comptes, les votes et les alertes.'],
       ['Droits d’auteur', 'Les jeux, leurs textes, leurs images et leurs musiques appartiennent à Keismey Studio. Google Play et Android sont des marques de Google LLC.']
     ] },
     en: { titre: 'Legal notice', sous: 'Who runs this site', parties: [
-      ['Publisher', 'Keismey Studio, the independent game studio of Keismey, who is also the publication manager.'],
+      ['Publisher', 'Keismey Studio, published by Nicolas Saint Martin, private individual, 110bis Rte de la Gare, Appt 7, 44120 Vertou, France. Publication manager: Nicolas Saint Martin.'],
       ['Contact', 'Through the “Write to the studio” form, or at keismeystudio@gmail.com.'],
       ['Hosting', 'GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, for the site. Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, for accounts, votes and alerts.'],
       ['Copyright', 'The games, their texts, images and music belong to Keismey Studio. Google Play and Android are trademarks of Google LLC.']
